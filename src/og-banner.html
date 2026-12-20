@@ -4,20 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OG Banner Template (1200x630)</title>
-  <!--
-    Design template for the social share image. Not linked from the site.
-    To regenerate: screenshot the .banner element at exactly 1200x630
-    (DevTools: right-click the .banner node, "Capture node screenshot"),
-    save as og-banner.png, and point the og:image / twitter:image tags
-    in index.html at it.
-  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Design template for the social share image (og-banner.png). Not deployed.
+       To regenerate after a change: npm run build, then node scripts/make-images.mjs -->
+  <link rel="stylesheet" href="/styles.css">
   <style>
-    :root{--bg:#030803;--cyan:#00e676;--purple:#00c853;--pink:#69f0ae;--text:#edf5ed;--muted:#527852;--border:rgba(0,230,118,.13)}
+    :root{--bg:#030803;--cyan:#00e676;--purple:#00c853;--pink:#69f0ae;--text:#edf5ed;--muted:#8fb48f;--border:rgba(0,230,118,.13)}
     *{margin:0;padding:0;box-sizing:border-box}
-    body{background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Manrope',sans-serif}
+    body.og{background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Manrope',sans-serif}
     .banner{width:1200px;height:630px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 90px;flex-shrink:0}
     .banner::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,230,118,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,.03) 1px,transparent 1px);background-size:55px 55px}
     .orb{position:absolute;border-radius:50%;filter:blur(110px)}
@@ -32,7 +25,7 @@
     .badges{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
     .badge{font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700;padding:9px 22px;border-radius:50px;background:rgba(0,230,118,.08);border:1.5px solid rgba(0,230,118,.32);color:var(--cyan)}
     .badge.alt{background:rgba(0,191,165,.08);border-color:rgba(0,191,165,.32);color:#1de9b6}
-    .foot{display:flex;align-items:center;gap:26px;font-family:'JetBrains Mono',monospace;font-size:21px;color:var(--muted)}
+    .foot{display:flex;align-items:center;gap:22px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:18.5px;color:var(--muted)}
     .foot .dot{width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px rgba(0,230,118,.8)}
     .foot .url{color:var(--text);font-weight:700}
     .corner{position:absolute;font-family:'JetBrains Mono',monospace;font-size:16px;color:rgba(0,230,118,.3);letter-spacing:1px}
@@ -40,7 +33,7 @@
     .corner.br{bottom:34px;right:40px}
   </style>
 </head>
-<body>
+<body class="og">
   <div class="banner">
     <div class="orb orb1"></div>
     <div class="orb orb2"></div>
@@ -58,7 +51,7 @@
       </div>
       <div class="foot">
         <span class="dot"></span>
-        <span>Software Engineer at MicroMobility · IT Co-op at Sela</span>
+        <span>Software Engineer at MicroMobility · IT Co-op Trainee at Sela</span>
         <span class="url">malikalnajjar.com</span>
       </div>
     </div>
