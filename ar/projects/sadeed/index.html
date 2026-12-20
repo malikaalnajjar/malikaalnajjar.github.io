@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Plain-http visits stay on http unless something upgrades them. The script's sha256 is
+       allowed in _headers (Content-Security-Policy): change both together -->
+  <script>if(location.protocol==='http:'&&/(^|\.)malikalnajjar\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
+  <title>Sadeed / سديد: دراسة حالة | مالك النجار</title>
+  <meta name="description" content="دراسة حالة: سديد، حارس جودة بيانات لحظي لمسوح الهيئة العامة للإحصاء الميدانية. ارتفع اكتشاف الشذوذ من 23% إلى 87.5% بدقة تتجاوز 97%، دون خروج أي بيانات من الشبكة الحكومية.">
+  <meta name="author" content="مالك النجار">
+  <link rel="canonical" href="https://malikalnajjar.com/ar/projects/sadeed/">
+  <link rel="alternate" hreflang="ar" href="https://malikalnajjar.com/ar/projects/sadeed/">
+  <link rel="alternate" hreflang="en" href="https://malikalnajjar.com/projects/sadeed/">
+  <link rel="alternate" hreflang="x-default" href="https://malikalnajjar.com/projects/sadeed/">
+  <meta name="theme-color" content="#030803" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fafcfa" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Social link previews (LinkedIn, WhatsApp, X) -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://malikalnajjar.com/ar/projects/sadeed/">
+  <meta property="og:site_name" content="مالك النجار">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Sadeed / سديد: دراسة حالة | مالك النجار">
+  <meta property="og:description" content="دراسة حالة: سديد، حارس جودة بيانات لحظي لمسوح الهيئة العامة للإحصاء الميدانية. ارتفع اكتشاف الشذوذ من 23% إلى 87.5% بدقة تتجاوز 97%، دون خروج أي بيانات من الشبكة الحكومية.">
+  <meta property="og:image" content="https://malikalnajjar.com/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="مالك النجار، مهندس برمجيات في مايكروموبيليتي ومتدرب تعاوني في تقنية المعلومات لدى صلة، جدة">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sadeed / سديد: دراسة حالة | مالك النجار">
+  <meta name="twitter:description" content="دراسة حالة: سديد، حارس جودة بيانات لحظي لمسوح الهيئة العامة للإحصاء الميدانية. ارتفع اكتشاف الشذوذ من 23% إلى 87.5% بدقة تتجاوز 97%، دون خروج أي بيانات من الشبكة الحكومية.">
+  <meta name="twitter:image" content="https://malikalnajjar.com/og-banner.png">
+  <meta name="twitter:image:alt" content="مالك النجار، مهندس برمجيات في مايكروموبيليتي ومتدرب تعاوني في تقنية المعلومات لدى صلة، جدة">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<noscript><style>.fi{opacity:1!important;transform:none!important}</style></noscript>
+
+<div id="progress"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<canvas id="canvas-bg" aria-hidden="true"></canvas>
+
+<nav id="nav" aria-label="الرئيسية">
+  <a href="/ar/" class="logo" aria-label="MAN, مالك النجار">MAN</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/ar/#about" data-sec="about">عني</a></li>
+    <li><a href="/ar/#experience" data-sec="experience">الخبرة</a></li>
+    <li><a href="/ar/#projects" data-sec="projects">المشاريع</a></li>
+    <li><a href="/ar/#skills" data-sec="skills">المهارات</a></li>
+    <li><a href="/ar/#certifications" data-sec="certifications">الشهادات</a></li>
+    <li><a href="/ar/#leadership" data-sec="leadership">القيادة</a></li>
+    <li><a href="/ar/#awards" data-sec="awards">الجوائز</a></li>
+    <li><a href="/ar/#contact" class="nav-cta" data-sec="contact">تواصل</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="/Malik-AlNajjar-CV.pdf" download class="nav-cv" id="navCv" aria-label="تحميل السيرة الذاتية"><svg aria-hidden="true" focusable="false" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/></svg><span>السيرة</span></a>
+    <a href="/projects/sadeed/" class="theme-btn lang-link" id="langLink" lang="en" hreflang="en" aria-label="Switch to English"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg><span>English</span></a>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح أو الداكن" aria-pressed="false"><span class="ic-sun"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span><span class="ic-moon"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></span></button>
+    <button type="button" class="hamburger" id="hbg" aria-label="فتح القائمة" data-open="فتح القائمة" data-close="إغلاق القائمة" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main" class="cs-page">
+  <article class="container cs-wrap">
+    <a class="cs-back" href="/ar/#projects"><span aria-hidden="true">→</span> كل المشاريع</a>
+    <header class="cs-head">
+      <p class="sec-tag">دراسة حالة</p>
+      <h1 class="cs-h1">Sadeed / <span lang="ar">سديد</span></h1>
+      <p class="cs-type">منصة جودة البيانات والتحقق</p>
+      <div class="proj-chips"><span class="proj-award">متأهل لنهائيات الإحصاء</span></div>
+    </header>
+
+    <section class="cs-sec" aria-labelledby="cs-problem">
+      <h2 id="cs-problem">المشكلة</h2>
+      <p>في الاستبيانات الميدانية تظهر تناقضات دلالية لا تكتشفها القواعد الجامدة: شاب عمره 19 سنة مسماه "مدير عام"، ومستجيب بلا عمل بدخل 12,000 ريال شهرياً، وخبرة تتجاوز عمر صاحبها. تصل السجلات غير الموثوقة إلى مستودعات البيانات ولا يُكتشف التعارض إلا بعد فوات الأوان وبتكلفة عالية.</p>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="cs-role">
+      <h2 id="cs-role">دوري</h2>
+      <p>بنيتُ سديد لهاكاثون الهيئة العامة للإحصاء، حيث تأهل للنهائيات الوطنية: إضافة متصفح تتحقق من سجلات المسوح الإحصائية أثناء إدخالها.</p>
+      <p>تتحقق الإضافة من كل سجل لحظياً عبر ثلاث طبقات متصاعدة: تحقق هيكلي عبر Great Expectations، وحارس إحصائي One-Class SVM يمرر السجلات المشبوهة فقط بتكلفة شبه صفرية، ونموذج لغوي محلي قابل للتبديل (Qwen 2.5 / Mistral 7B عبر Ollama بأسلوب Few-Shot وبدعم عربي كامل) يحكم دلالياً ويشرح سبب التعارض. طوابير Redis تتيح معالجة آلاف الاستمارات يومياً، وREST API مفتوح يتكامل مع أي منصة استبيان دون تعديل أنظمة الجهة.</p>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="cs-stack">
+      <h2 id="cs-stack">التقنيات</h2>
+      <div class="proj-stack"><span class="stag">FastAPI</span><span class="stag">Redis</span><span class="stag">Great Expectations</span><span class="stag">One-Class SVM</span><span class="stag">Qwen 2.5</span><span class="stag">Ollama</span><span class="stag">Docker</span><span class="stag">Browser Ext.</span></div>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="cs-result">
+      <h2 id="cs-result">النتيجة</h2>
+      <p>ارتفع اكتشاف الشذوذ من 23% بالقواعد وحدها (F1 = 0.374) إلى 87.5% (F1 = 0.829 على سجلات حقيقية من مسح القوى العاملة) بدقة تتجاوز 97% وأقل من 5 إنذارات كاذبة. بيانات المواطنين لا تغادر الشبكة الحكومية، مع التأهل لنهائيات هاكاثون الهيئة الوطني.</p>
+      <ul class="cs-stats">
+        <li><span class="cs-num">87.5%</span><span class="cs-lbl">اكتشاف الشذوذ، ارتفاعاً من 23% بالقواعد وحدها</span></li>
+        <li><span class="cs-num">0.829</span><span class="cs-lbl">F1 على سجلات حقيقية من مسح القوى العاملة، ارتفاعاً من 0.374</span></li>
+        <li><span class="cs-num">97%+</span><span class="cs-lbl">دقة، مع أقل من 5 إنذارات كاذبة</span></li>
+        <li><span class="cs-num">صفر</span><span class="cs-lbl">بيانات تغادر الشبكة الحكومية</span></li>
+      </ul>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="cs-shots">
+      <h2 id="cs-shots">البنية</h2>
+
+      <div class="cs-flow"><ol class="flow" aria-label="بنية سديد">
+            <li><span class="flow-role">الالتقاط</span><span class="flow-node">إضافة متصفح</span></li>
+            <li><span class="flow-role">الطبقة 1</span><span class="flow-node">Great Expectations</span></li>
+            <li><span class="flow-role">الطبقة 2</span><span class="flow-node">One-Class SVM</span></li>
+            <li><span class="flow-role">الطبقة 3</span><span class="flow-node">Qwen 2.5 · Ollama</span></li>
+            <li><span class="flow-role">النتيجة</span><span class="flow-node">الاكتشاف من 23% إلى 87.5%</span></li>
+          </ol></div>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="cs-links">
+      <h2 id="cs-links">الروابط</h2>
+      <div class="proj-links">
+        <a href="https://github.com/malikaalnajjar/Sadeed_GAStat_Hackathon" target="_blank" rel="noopener noreferrer" class="proj-link"><svg class="pl-ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> عرض على GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="cs-more" aria-labelledby="cs-more">
+      <h2 id="cs-more">دراسات حالة أخرى</h2>
+      <ul>
+        <li><a href="/ar/projects/micromobility/">منصة مايكروموبيليتي <span aria-hidden="true">←</span></a></li>
+        <li><a href="/ar/projects/auj/">أوج <span aria-hidden="true">←</span></a></li>
+        <li><a href="/ar/projects/tayseer/">تيسير <span aria-hidden="true">←</span></a></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-divider"></div>
+    <p class="footer-copy">صمّمه وبناه <span>مالك النجار</span> · 2026</p>
+    <p class="footer-built">مهندس برمجيات · جدة، السعودية</p>
+    <a href="mailto:malik-naj@hotmail.com" class="footer-email">malik-naj@hotmail.com</a>
+  </div>
+</footer>
+
+<button type="button" class="stbtn" id="stbtn" aria-label="العودة للأعلى">↑</button>
+
+<script src="/site.js" defer></script>
+</body>
+</html>
