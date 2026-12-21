@@ -286,9 +286,9 @@ export const projects = {
         ],
         note: t('Figures as of 18 Dec 2026.', 'الأرقام حتى 18 ديسمبر 2026.'),
         figures: [
-          { src: '/mm-app.webp', w: 600, h: 800, narrow: true, alt: t('MicroMobility booking app on a phone: the event picker, with Open Sports Day at Jeddah Corniche Circuit', 'تطبيق حجز مايكروموبيليتي على الهاتف: اختيار الفعالية، وفيه اليوم الرياضي المفتوح في حلبة كورنيش جدة'), caption: t('The event picker', 'اختيار الفعالية') },
-          { src: '/assets/work/mm-signin-en.webp', w: 585, h: 996, narrow: true, alt: t('MicroMobility app sign-in screen in English', 'شاشة تسجيل الدخول في تطبيق مايكروموبيليتي بالإنجليزية'), caption: t('Sign-in, in English', 'تسجيل الدخول بالإنجليزية') },
-          { src: '/assets/work/mm-signin-ar.webp', w: 585, h: 996, narrow: true, alt: t('MicroMobility app sign-in screen in Arabic, laid out right to left', 'شاشة تسجيل الدخول في تطبيق مايكروموبيليتي بالعربية، من اليمين إلى اليسار'), caption: t('The same screen in Arabic', 'الشاشة نفسها بالعربية') },
+          { src: '/assets/work/mm-ride-en.webp', w: 585, h: 996, narrow: true, alt: t('MicroMobility app, booking step 1 of 3: choose your ride, with dates, times and the ride level', 'تطبيق مايكروموبيليتي، الخطوة 1 من 3 في الحجز: اختيار الجولة، مع التواريخ والأوقات ومستوى الجولة'), caption: t('Booking, step 1 of 3', 'الحجز، الخطوة 1 من 3') },
+          { src: '/assets/work/mm-ticket-en.webp', w: 585, h: 996, narrow: true, alt: t('MicroMobility app, Bookings tab: a ticket for the Saturday Social Ride awaiting approval', 'تطبيق مايكروموبيليتي، تبويب الحجوزات: تذكرة جولة السبت الاجتماعية بانتظار الموافقة'), caption: t('A rider\'s ticket', 'تذكرة الراكب') },
+          { src: '/assets/work/mm-ride-ar.webp', w: 585, h: 996, narrow: true, alt: t('The same booking step in Arabic, laid out right to left', 'خطوة الحجز نفسها بالعربية، من اليمين إلى اليسار'), caption: t('The same step in Arabic', 'الخطوة نفسها بالعربية') },
         ],
       },
     },
