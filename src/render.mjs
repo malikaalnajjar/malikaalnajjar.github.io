@@ -20,7 +20,7 @@ function head(ctx, page) {
   const { site } = c;
   const url = site.origin + page.path;
   const other = lang === 'ar' ? 'en' : 'ar';
-  const fonts = lang === 'ar' ? ['cairo-arabic', 'manrope-latin'] : ['manrope-latin', 'jetbrains-mono-latin'];
+  const fonts = lang === 'ar' ? ['cairo-arabic'] : ['manrope-latin', 'jetbrains-mono-latin'];
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
 <head>

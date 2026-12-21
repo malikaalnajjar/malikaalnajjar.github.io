@@ -345,7 +345,9 @@ body.light .stat-box:hover{border-color:rgba(0,122,69,.35);box-shadow:0 8px 22px
 .orb2{animation-duration:7s}
 .coop-banner{animation:fadeUp .3s .04s forwards}
 .hero-greeting{animation:fadeUp .3s .08s forwards}
-.hero-name{animation:fadeUp .3s .14s forwards}
+@keyframes slideUp{from{transform:translateY(28px)}to{transform:translateY(0)}}
+/* The name is the largest thing on the first screen: it is drawn at once and only slides, so it is not held back by a fade. */
+.hero-name{opacity:1;animation:slideUp .3s forwards}
 .hero-role{animation:fadeUp .3s .2s forwards}
 .hero-desc{animation:fadeUp .3s .26s forwards}
 .hero-badges{animation:fadeUp .3s .32s forwards}
@@ -565,6 +567,7 @@ a.coop-banner:hover{background:rgba(0,230,118,.13);border-color:rgba(0,230,118,.
 
 /* ── RTL (Arabic) ── */
 html[dir="rtl"] body{font-family:'Cairo','Manrope',sans-serif}
+html[dir="rtl"] .lang-link[lang="en"] span{font-family:'Cairo',sans-serif}
 html[dir="rtl"] .btn,html[dir="rtl"] .form-btn,html[dir="rtl"] .fg input,html[dir="rtl"] .fg textarea{font-family:'Cairo','Manrope',sans-serif}
 html[dir="rtl"] .hero-desc,html[dir="rtl"] .about-text p{line-height:2}
 html[dir="rtl"] .exp-bullets li{padding-left:0;padding-right:1rem}
