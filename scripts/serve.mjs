@@ -28,6 +28,7 @@ createServer(async (req, res) => {
     }
     await send(file);
   } catch {
-    await send(join(root, '404.html'), 404);
+    // the nearest 404.html, as Cloudflare's "404-page" handling does
+    await send(join(root, path.startsWith('/ar/') ? 'ar/404.html' : '404.html'), 404);
   }
 }).listen(port, () => console.log(`http://localhost:${port}`));

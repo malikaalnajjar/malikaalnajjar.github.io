@@ -2,6 +2,8 @@
   "name": "malik-portfolio-temp",
   "compatibility_date": "2026-07-01",
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    // a missing address gets the nearest 404.html (so /ar/... gets the Arabic one)
+    "not_found_handling": "404-page"
   }
 }
