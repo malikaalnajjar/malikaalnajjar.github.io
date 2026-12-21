@@ -128,11 +128,11 @@ html[dir="rtl"] .hero-lead{line-height:1.55;max-width:26ch}
 .hero-social a{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);font-weight:600}
 .hero-social a:hover{color:var(--text)}
 .hero-social svg{width:16px;height:16px}
-.hero-photo img{width:220px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.hero-photo img{width:clamp(240px,27vw,340px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 @media (max-width:760px){
   .hero-grid{grid-template-columns:1fr}
   .hero-photo{order:-1}
-  .hero-photo img{width:96px;border-radius:10px}
+  .hero-photo img{width:160px}
   .hero-lead{max-width:none}
 }
 

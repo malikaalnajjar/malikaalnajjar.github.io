@@ -255,7 +255,7 @@ export function homePage(ctx) {
     title: site.title,
     description: site.description,
     ogDescription: site.ogDescription,
-    preload: `  <link rel="preload" as="image" href="/assets/profile-400.webp" imagesrcset="/assets/profile-400.webp 400w, /assets/profile-686.webp 686w" imagesizes="(max-width: 760px) 96px, 220px" type="image/webp" fetchpriority="high">\n`,
+    preload: `  <link rel="preload" as="image" href="/assets/profile-400.webp" imagesrcset="/assets/profile-400.webp 400w, /assets/profile-686.webp 686w" imagesizes="(max-width: 760px) 160px, 340px" type="image/webp" fetchpriority="high">\n`,
   };
   page.jsonLd = profileLd(ctx, page);
   const featured = projects.list.filter((p) => p.featured);
@@ -284,7 +284,7 @@ export function homePage(ctx) {
     </div>
     <div class="hero-photo">
       <picture>
-        <source type="image/webp" srcset="/assets/profile-400.webp 400w, /assets/profile-686.webp 686w" sizes="(max-width: 760px) 96px, 220px">
+        <source type="image/webp" srcset="/assets/profile-400.webp 400w, /assets/profile-686.webp 686w" sizes="(max-width: 760px) 160px, 340px">
         <img src="/profile.jpg" alt="${esc(hero.photoAlt)}" id="profile-img" width="686" height="686" fetchpriority="high" decoding="async">
       </picture>
     </div>
