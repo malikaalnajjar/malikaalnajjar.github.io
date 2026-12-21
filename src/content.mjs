@@ -201,7 +201,7 @@ export const projects = {
     {
       slug: 'micromobility',
       featured: true,
-      shot: { src: '/mm-app.webp', w: 600, h: 687, alt: t('MicroMobility booking app on a phone: the home screen, with a countdown to the Saudi Arabia T100 triathlon and a button to register', 'تطبيق حجز مايكروموبيليتي على الهاتف: الشاشة الرئيسية، وفيها عدّ تنازلي لسباق T100 السعودية وزر للتسجيل') },
+      shot: { src: t('/mm-app.webp', '/mm-app-ar.webp'), w: 1600, h: 1000, alt: t('MicroMobility booking app on a large screen: the home page, with a countdown to the Saudi Arabia T100 triathlon, the rider\'s next ride and the list of experiences', 'تطبيق حجز مايكروموبيليتي على شاشة كبيرة: الصفحة الرئيسية، وفيها عدّ تنازلي لسباق T100 السعودية والجولة القادمة للراكب وقائمة التجارب') },
       award: t('Live in production', 'قيد التشغيل الفعلي'),
       live: true,
       name: t('MicroMobility Platform', 'منصة مايكروموبيليتي'),
