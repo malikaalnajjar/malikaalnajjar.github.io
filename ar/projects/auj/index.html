@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Plain-http visits stay on http unless something upgrades them. The script's sha256 is
-       allowed in _headers (Content-Security-Policy): change both together -->
-  <script>if(location.protocol==='http:'&&/(^|\.)malikalnajjar\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
+  <!-- This line's sha256 is allowed in _headers (Content-Security-Policy): change both together -->
+  <script>if(location.protocol==='http:'&&/(^|\.)malikalnajjar\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
   <title>AUJ / أوج: دراسة حالة | مالك النجار</title>
-  <meta name="description" content="دراسة حالة: أوج، رف تجزئة ذكي للمتاجر الصغيرة. خلية وزن وكاميرا على ESP32-S3، وخادم FastAPI مع PostgreSQL، ونماذج YOLOv12n وLightGBM، يعمل دون اتصال، مع 143 اختبار تكامل.">
+  <meta name="description" content="دراسة حالة: أوج، رف تجزئة ذكي للمتاجر الصغيرة. خلية وزن وكاميرا على ESP32-S3، وخادم محلي بـ FastAPI و PostgreSQL، ونماذج YOLOv12n و LightGBM، يعمل دون اتصال، مع 143 اختبار تكامل.">
   <meta name="author" content="مالك النجار">
   <link rel="canonical" href="https://malikalnajjar.com/ar/projects/auj/">
   <link rel="alternate" hreflang="ar" href="https://malikalnajjar.com/ar/projects/auj/">
   <link rel="alternate" hreflang="en" href="https://malikalnajjar.com/projects/auj/">
   <link rel="alternate" hreflang="x-default" href="https://malikalnajjar.com/projects/auj/">
-  <meta name="theme-color" content="#030803" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#fafcfa" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f0c">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -27,103 +26,105 @@
   <meta property="og:locale" content="ar_SA">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="AUJ / أوج: دراسة حالة | مالك النجار">
-  <meta property="og:description" content="دراسة حالة: أوج، رف تجزئة ذكي للمتاجر الصغيرة. خلية وزن وكاميرا على ESP32-S3، وخادم FastAPI مع PostgreSQL، ونماذج YOLOv12n وLightGBM، يعمل دون اتصال، مع 143 اختبار تكامل.">
-  <meta property="og:image" content="https://malikalnajjar.com/og-banner.png">
+  <meta property="og:description" content="دراسة حالة: أوج، رف تجزئة ذكي للمتاجر الصغيرة. خلية وزن وكاميرا على ESP32-S3، وخادم محلي بـ FastAPI و PostgreSQL، ونماذج YOLOv12n و LightGBM، يعمل دون اتصال، مع 143 اختبار تكامل.">
+  <meta property="og:image" content="https://malikalnajjar.com/og-banner-ar.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="مالك النجار، مهندس برمجيات في مايكروموبيليتي ومتدرب تعاوني في تقنية المعلومات لدى صلة، جدة">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AUJ / أوج: دراسة حالة | مالك النجار">
-  <meta name="twitter:description" content="دراسة حالة: أوج، رف تجزئة ذكي للمتاجر الصغيرة. خلية وزن وكاميرا على ESP32-S3، وخادم FastAPI مع PostgreSQL، ونماذج YOLOv12n وLightGBM، يعمل دون اتصال، مع 143 اختبار تكامل.">
-  <meta name="twitter:image" content="https://malikalnajjar.com/og-banner.png">
+  <meta name="twitter:description" content="دراسة حالة: أوج، رف تجزئة ذكي للمتاجر الصغيرة. خلية وزن وكاميرا على ESP32-S3، وخادم محلي بـ FastAPI و PostgreSQL، ونماذج YOLOv12n و LightGBM، يعمل دون اتصال، مع 143 اختبار تكامل.">
+  <meta name="twitter:image" content="https://malikalnajjar.com/og-banner-ar.png">
   <meta name="twitter:image:alt" content="مالك النجار، مهندس برمجيات في مايكروموبيليتي ومتدرب تعاوني في تقنية المعلومات لدى صلة، جدة">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AUJ / أوج: دراسة حالة","description":"دراسة حالة: أوج، رف تجزئة ذكي للمتاجر الصغيرة. خلية وزن وكاميرا على ESP32-S3، وخادم محلي بـ FastAPI و PostgreSQL، ونماذج YOLOv12n و LightGBM، يعمل دون اتصال، مع 143 اختبار تكامل.","inLanguage":"ar","dateModified":"2026-12-21","url":"https://malikalnajjar.com/ar/projects/auj/","author":{"@type":"Person","@id":"https://malikalnajjar.com/#person","name":"مالك النجار","url":"https://malikalnajjar.com/ar/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
-<noscript><style>.fi{opacity:1!important;transform:none!important}</style></noscript>
-
-<div id="progress"></div>
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
 <canvas id="canvas-bg" aria-hidden="true"></canvas>
 
-<nav id="nav" aria-label="الرئيسية">
-  <a href="/ar/" class="logo" aria-label="MAN, مالك النجار">MAN</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="/ar/#about" data-sec="about">عني</a></li>
-    <li><a href="/ar/#experience" data-sec="experience">الخبرة</a></li>
-    <li><a href="/ar/#projects" data-sec="projects">المشاريع</a></li>
-    <li><a href="/ar/#skills" data-sec="skills">المهارات</a></li>
-    <li><a href="/ar/#certifications" data-sec="certifications">الشهادات</a></li>
-    <li><a href="/ar/#leadership" data-sec="leadership">القيادة</a></li>
-    <li><a href="/ar/#awards" data-sec="awards">الجوائز</a></li>
-    <li><a href="/ar/#contact" class="nav-cta" data-sec="contact">تواصل</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="/Malik-AlNajjar-CV.pdf" download class="nav-cv" id="navCv" aria-label="تحميل السيرة الذاتية"><svg aria-hidden="true" focusable="false" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/></svg><span>السيرة</span></a>
-    <a href="/projects/auj/" class="theme-btn lang-link" id="langLink" lang="en" hreflang="en" aria-label="Switch to English"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg><span>English</span></a>
-    <button type="button" class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح أو الداكن" aria-pressed="false"><span class="ic-sun"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span><span class="ic-moon"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></span></button>
-    <button type="button" class="hamburger" id="hbg" aria-label="فتح القائمة" data-open="فتح القائمة" data-close="إغلاق القائمة" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
-  </div>
-</nav>
+<header class="site-header" id="nav">
+  <nav class="nav-inner" aria-label="الرئيسية">
+    <a href="/ar/" class="logo">مالك النجار</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/ar/#work" data-sec="work">الأعمال</a></li>
+      <li><a href="/ar/#experience" data-sec="experience">الخبرة</a></li>
+      <li><a href="/ar/#about" data-sec="about">نبذة</a></li>
+      <li><a href="/ar/#contact" data-sec="contact">تواصل</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/Malik-AlNajjar-CV.pdf" download class="nav-btn nav-cv" id="navCv" aria-label="تحميل السيرة الذاتية"><svg aria-hidden="true" focusable="false" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/></svg><span>السيرة</span></a>
+      <a href="/projects/auj/" class="nav-btn lang-link" id="langLink" lang="en" hreflang="en" aria-label="Switch to English"><span>English</span></a>
+      <button type="button" class="nav-btn icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح أو الداكن" aria-pressed="false"><span class="ic-sun"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span><span class="ic-moon"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></span></button>
+      <button type="button" class="nav-btn icon-btn hamburger" id="hbg" aria-label="فتح القائمة" data-open="فتح القائمة" data-close="إغلاق القائمة" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
 
 <main id="main" class="cs-page">
   <article class="container cs-wrap">
-    <a class="cs-back" href="/ar/#projects"><span aria-hidden="true">→</span> كل المشاريع</a>
+    <a class="cs-back" href="/ar/#work"><span aria-hidden="true">→</span> كل الأعمال</a>
     <header class="cs-head">
-      <p class="sec-tag">دراسة حالة</p>
+      <p class="eyebrow">دراسة حالة</p>
       <h1 class="cs-h1">AUJ / <span lang="ar">أوج</span></h1>
-      <p class="cs-type">نظام أرفف تجزئة ذكي</p>
-      <div class="proj-chips"><span class="proj-award">مشروع تخرج 2025-26</span><span class="proj-priv">مستودع خاص، العرض عند الطلب</span></div>
+      <p class="proj-type">نظام أرفف تجزئة ذكي</p>
+      <p class="chips"><span class="chip">مشروع التخرج 2025-26</span><span class="chip chip-quiet">مستودع خاص، وعرض تجريبي عند الطلب</span></p>
+      <dl class="facts cs-summary">
+        <div><dt>الدور</dt><dd>البرمجيات المدمجة والخادم المحلي والنماذج ولوحة التحكم</dd></div>
+        <div><dt>الفترة</dt><dd>2025-26، مشروع التخرج في جامعة الأعمال والتكنولوجيا</dd></div>
+        <div><dt>الحالة</dt><dd>نموذج عرض · المستودع خاص</dd></div>
+      </dl>
     </header>
 
     <section class="cs-sec" aria-labelledby="cs-problem">
       <h2 id="cs-problem">المشكلة</h2>
-      <p>منح متاجر التجزئة الصغيرة في السعودية رؤية لحظية للرف: مخزون حي وسلوك عملاء وتنبؤ بالطلب وتسعير ديناميكي، على عتاد شائع، دون إنترنت، ودون أي بيانات تعريف شخصية (متوافق مع نظام حماية البيانات الشخصية) وبميزانية 80 ريالاً للرف.</p>
+      <p>كان الهدف أن يرى صاحب متجر صغير في السعودية حالة رفوفه لحظة بلحظة: مخزون حي، وسلوك العملاء، وتوقعات الطلب، وتسعير متغيّر، بمكوّنات منخفضة التكلفة ومتوفرة، ودون اتصال بالإنترنت، ودون أي بيانات تعرّف بالأشخاص (بما يوافق نظام حماية البيانات الشخصية)، وبميزانية 80 ريالاً للرف.</p>
     </section>
 
-    <section class="cs-sec" aria-labelledby="cs-role">
-      <h2 id="cs-role">دوري</h2>
-      <p>أوج هو مشروع تخرجي في جامعة الأعمال والتكنولوجيا (2025-26). طوّرتُ رفاً ذكياً يتيح للمتاجر الصغيرة تتبع المخزون لحظياً ودون اتصال.</p>
-      <p>كل رف يجمع خلية وزن بتردد 10 هرتز مع آلة حالات رباعية وكاميرا: الأحداث المؤكدة تُنشر عبر MQTT بينما يُرفع مقطع من 8 إطارات عبر HTTP. يتحقق الخادم المحلي (FastAPI مع PostgreSQL 16) من الوزن عبر نموذج YOLOv12n مضبوط مع احتياطي فرق الإطارات، ويتتبع سلوك الممر بـ ByteTrack بمعرفات مؤقتة فقط، ويتنبأ بالطلب بنماذج LightGBM الكمّية المدربة على بيانات M5، ويعيد التسعير يومياً عبر خمس قواعد بأسبقية صارمة ضمن نطاق ±15%.</p>
-    </section>
-
-    <section class="cs-sec" aria-labelledby="cs-stack">
-      <h2 id="cs-stack">التقنيات</h2>
-      <div class="proj-stack"><span class="stag">ESP32-S3</span><span class="stag">MQTT</span><span class="stag">PostgreSQL</span><span class="stag">FastAPI</span><span class="stag">LightGBM</span><span class="stag">YOLOv12</span><span class="stag">ByteTrack</span><span class="stag">WebSocket</span><span class="stag">React</span></div>
+    <section class="cs-sec" aria-labelledby="cs-built">
+      <h2 id="cs-built">ما بنيتُه</h2>
+      <p>أوج هو مشروع تخرجي في جامعة الأعمال والتكنولوجيا (2025-26). طوّرتُ فيه رفاً ذكياً يتيح للمتاجر الصغيرة متابعة المخزون لحظياً ودون اتصال بالإنترنت.</p>
+      <p>يجمع كل رف خلية وزن بتردد 10 هرتز تعمل بآلة حالات من أربع حالات، مع كاميرا: تُنشر الأحداث المؤكدة عبر MQTT، ويُرفع مقطع من 8 إطارات عبر HTTP. ويطابق الخادم المحلي (FastAPI و PostgreSQL 16) تغيّر الوزن مع نموذج YOLOv12n مضبوط لهذا الغرض، مع بديل احتياطي يقارن الإطارات. ويتتبع الحركة في الممر بخوارزمية ByteTrack بمعرّفات مؤقتة فقط، ويتنبأ بالطلب بنماذج LightGBM الكمّية المدرّبة على بيانات M5، ويعيد التسعير يومياً عبر خمس قواعد مرتّبة بأسبقية صارمة ضمن نطاق ±15%.</p>
+      <ul class="tags"><li dir="ltr">ESP32-S3</li><li dir="ltr">MQTT</li><li dir="ltr">PostgreSQL</li><li dir="ltr">FastAPI</li><li dir="ltr">LightGBM</li><li dir="ltr">YOLOv12</li><li dir="ltr">ByteTrack</li><li dir="ltr">WebSocket</li><li dir="ltr">React</li></ul>
     </section>
 
     <section class="cs-sec" aria-labelledby="cs-result">
       <h2 id="cs-result">النتيجة</h2>
-      <p>زمن من الالتقاط إلى اللوحة بثوانٍ، وكل تغيير سعر مسجل للتدقيق، وأي تعارض بين الحساسين يُرفع تنبيه تضارب، و143 اختبار تكامل ناجحاً على قاعدة PostgreSQL حقيقية. كل البيانات تبقى داخل المتجر: لا سحابة ولا بيانات شخصية.</p>
-      <ul class="cs-stats">
-        <li><span class="cs-num">143</span><span class="cs-lbl">اختبار تكامل ناجحاً على قاعدة PostgreSQL حقيقية</span></li>
-        <li><span class="cs-num">29</span><span class="cs-lbl">نقطة REST مع WebSocket مباشر</span></li>
-        <li><span class="cs-num">80 ريالاً</span><span class="cs-lbl">ميزانية العتاد لكل رف</span></li>
-        <li><span class="cs-num">±15%</span><span class="cs-lbl">نطاق إعادة التسعير مع سجل تدقيق كامل</span></li>
+      <p>تظهر عملية الالتقاط على لوحة التحكم خلال ثوانٍ، ويُسجَّل كل تغيير في السعر للتدقيق، ويُرفع تنبيه عند أي تعارض بين الحسّاسَين، وتنجح 143 اختبار تكامل على قاعدة PostgreSQL حقيقية. وتبقى البيانات كلها داخل المتجر: بلا سحابة وبلا بيانات شخصية.</p>
+      <ul class="stats cs-stats">
+        <li><span class="stat-num"><bdi>143</bdi></span><span class="stat-lbl">اختبار تكامل ناجح على قاعدة PostgreSQL حقيقية</span></li>
+        <li><span class="stat-num"><bdi>29</bdi></span><span class="stat-lbl">مساراً في واجهة REST، مع اتصال WebSocket مباشر</span></li>
+        <li><span class="stat-num"><bdi>80 ريالاً</bdi></span><span class="stat-lbl">ميزانية المكوّنات لكل رف</span></li>
+        <li><span class="stat-num"><bdi>±15%</bdi></span><span class="stat-lbl">نطاق إعادة التسعير، مع سجل تدقيق كامل</span></li>
       </ul>
     </section>
 
     <section class="cs-sec" aria-labelledby="cs-shots">
-      <h2 id="cs-shots">لقطات الشاشة</h2>
-      <figure class="cs-fig"><img src="/auj-dashboard.webp" width="1200" height="357" loading="lazy" decoding="async" alt="لوحة أوج، تبويب السلوك: آخر عمليات الالتقاط من الرف مع المنتج وتغير الوزن ومقطع الكاميرا"><figcaption>تبويب السلوك على نموذج العرض الحي</figcaption></figure>
+      <h2 id="cs-shots">لقطات من النظام</h2>
+      <div class="cs-figs">
+      <figure class="cs-fig"><img src="/auj-dashboard.webp" width="1200" height="357" loading="lazy" decoding="async" alt="لوحة أوج، تبويب السلوك: آخر عمليات الالتقاط من الرف مع المنتج وتغيّر الوزن ومقطع الكاميرا"><figcaption>تبويب السلوك على نموذج العرض</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="cs-architecture">
+      <h2 id="cs-architecture">البنية</h2>
       <div class="cs-flow"><ol class="flow" aria-label="بنية أوج">
-            <li><span class="flow-role">الحافة</span><span class="flow-node">خلية وزن وكاميرا · ESP32-S3</span></li>
-            <li><span class="flow-role">النقل</span><span class="flow-node">أحداث MQTT · مقاطع HTTP</span></li>
-            <li><span class="flow-role">الخادم المحلي</span><span class="flow-node">FastAPI · PostgreSQL 16</span></li>
-            <li><span class="flow-role">تعلم الآلة</span><span class="flow-node">قواعد التسعير · YOLOv12n · LightGBM</span></li>
-            <li><span class="flow-role">لوحة التحكم</span><span class="flow-node">لوحة React · WebSocket مباشر</span></li>
-          </ol></div>
+          <li><span class="flow-role">الطرف</span><span class="flow-node">ESP32-S3 · خلية وزن وكاميرا</span></li>
+          <li><span class="flow-role">النقل</span><span class="flow-node">أحداث MQTT · مقاطع عبر HTTP</span></li>
+          <li><span class="flow-role">الخادم المحلي</span><span class="flow-node">FastAPI · PostgreSQL 16</span></li>
+          <li><span class="flow-role">تعلم الآلة</span><span class="flow-node">YOLOv12n · LightGBM · قواعد التسعير</span></li>
+          <li><span class="flow-role">لوحة التحكم</span><span class="flow-node">React · اتصال WebSocket مباشر</span></li>
+        </ol></div>
     </section>
 
     <section class="cs-sec" aria-labelledby="cs-links">
       <h2 id="cs-links">الروابط</h2>
-      <div class="proj-links">
-        <span class="proj-priv">مستودع خاص، العرض عند الطلب</span>
-        <a href="/ar/#contact" class="proj-link">اطلب عرضاً <span aria-hidden="true">←</span></a>
-      </div>
+      <p class="proj-links">
+        <span class="chip chip-quiet">مستودع خاص، وعرض تجريبي عند الطلب</span>
+        <a href="/ar/#contact" class="link-in">اطلب عرضاً تجريبياً <span aria-hidden="true">←</span></a>
+      </p>
     </section>
 
     <section class="cs-more" aria-labelledby="cs-more">
@@ -137,16 +138,12 @@
   </article>
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-divider"></div>
-    <p class="footer-copy">صمّمه وبناه <span>مالك النجار</span> · 2026</p>
-    <p class="footer-built">مهندس برمجيات · جدة، السعودية</p>
-    <a href="mailto:malik-naj@hotmail.com" class="footer-email">malik-naj@hotmail.com</a>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>صمّمه وبناه مالك النجار · مهندس برمجيات · جدة، السعودية</p>
+    <p class="footer-links"><a href="mailto:malik-naj@hotmail.com" dir="ltr">malik-naj@hotmail.com</a><a href="https://linkedin.com/in/malik-alnajjar" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/malikaalnajjar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
   </div>
 </footer>
-
-<button type="button" class="stbtn" id="stbtn" aria-label="العودة للأعلى">↑</button>
 
 <script src="/site.js" defer></script>
 </body>

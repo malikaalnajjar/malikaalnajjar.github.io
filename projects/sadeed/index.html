@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Plain-http visits stay on http unless something upgrades them. The script's sha256 is
-       allowed in _headers (Content-Security-Policy): change both together -->
-  <script>if(location.protocol==='http:'&&/(^|\.)malikalnajjar\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
+  <!-- This line's sha256 is allowed in _headers (Content-Security-Policy): change both together -->
+  <script>if(location.protocol==='http:'&&/(^|\.)malikalnajjar\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
   <title>Sadeed / سديد: Case study | Malik AlNajjar</title>
-  <meta name="description" content="Case study: Sadeed, a real-time data quality guard for GASTAT field surveys. Anomaly detection rose from 23% to 87.5% at over 97% precision, with no data leaving the government network.">
+  <meta name="description" content="Case study: Sadeed, a real-time data quality guard for GASTAT field surveys. On 400 test records, detection rose from 23% with rules alone to 87.5% at over 97% precision, with no data leaving the government network.">
   <meta name="author" content="Malik AlNajjar">
   <link rel="canonical" href="https://malikalnajjar.com/projects/sadeed/">
   <link rel="alternate" hreflang="en" href="https://malikalnajjar.com/projects/sadeed/">
   <link rel="alternate" hreflang="ar" href="https://malikalnajjar.com/ar/projects/sadeed/">
   <link rel="alternate" hreflang="x-default" href="https://malikalnajjar.com/projects/sadeed/">
-  <meta name="theme-color" content="#030803" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#fafcfa" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f0c">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -27,103 +26,112 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_SA">
   <meta property="og:title" content="Sadeed / سديد: Case study | Malik AlNajjar">
-  <meta property="og:description" content="Case study: Sadeed, a real-time data quality guard for GASTAT field surveys. Anomaly detection rose from 23% to 87.5% at over 97% precision, with no data leaving the government network.">
+  <meta property="og:description" content="Case study: Sadeed, a real-time data quality guard for GASTAT field surveys. On 400 test records, detection rose from 23% with rules alone to 87.5% at over 97% precision, with no data leaving the government network.">
   <meta property="og:image" content="https://malikalnajjar.com/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Malik AlNajjar, Software Engineer at MicroMobility and IT Co-op Trainee at Sela, Jeddah">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sadeed / سديد: Case study | Malik AlNajjar">
-  <meta name="twitter:description" content="Case study: Sadeed, a real-time data quality guard for GASTAT field surveys. Anomaly detection rose from 23% to 87.5% at over 97% precision, with no data leaving the government network.">
+  <meta name="twitter:description" content="Case study: Sadeed, a real-time data quality guard for GASTAT field surveys. On 400 test records, detection rose from 23% with rules alone to 87.5% at over 97% precision, with no data leaving the government network.">
   <meta name="twitter:image" content="https://malikalnajjar.com/og-banner.png">
   <meta name="twitter:image:alt" content="Malik AlNajjar, Software Engineer at MicroMobility and IT Co-op Trainee at Sela, Jeddah">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jetbrains-mono-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sadeed / سديد: Case study","description":"Case study: Sadeed, a real-time data quality guard for GASTAT field surveys. On 400 test records, detection rose from 23% with rules alone to 87.5% at over 97% precision, with no data leaving the government network.","inLanguage":"en","dateModified":"2026-12-21","url":"https://malikalnajjar.com/projects/sadeed/","author":{"@type":"Person","@id":"https://malikalnajjar.com/#person","name":"Malik AlNajjar","url":"https://malikalnajjar.com/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<noscript><style>.fi{opacity:1!important;transform:none!important}</style></noscript>
-
-<div id="progress"></div>
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
 <canvas id="canvas-bg" aria-hidden="true"></canvas>
 
-<nav id="nav" aria-label="Main">
-  <a href="/" class="logo" aria-label="MAN, Malik AlNajjar">MAN</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="/#about" data-sec="about">About</a></li>
-    <li><a href="/#experience" data-sec="experience">Experience</a></li>
-    <li><a href="/#projects" data-sec="projects">Projects</a></li>
-    <li><a href="/#skills" data-sec="skills">Skills</a></li>
-    <li><a href="/#certifications" data-sec="certifications">Certs</a></li>
-    <li><a href="/#leadership" data-sec="leadership">Leadership</a></li>
-    <li><a href="/#awards" data-sec="awards">Awards</a></li>
-    <li><a href="/#contact" class="nav-cta" data-sec="contact">Contact</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="/Malik-AlNajjar-CV.pdf" download class="nav-cv" id="navCv" aria-label="Download CV"><svg aria-hidden="true" focusable="false" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/></svg><span>CV</span></a>
-    <a href="/ar/projects/sadeed/" class="theme-btn lang-link" id="langLink" lang="ar" hreflang="ar" aria-label="التبديل إلى العربية"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg><span>العربية</span></a>
-    <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle light or dark mode" aria-pressed="false"><span class="ic-sun"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span><span class="ic-moon"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></span></button>
-    <button type="button" class="hamburger" id="hbg" aria-label="Open menu" data-open="Open menu" data-close="Close menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
-  </div>
-</nav>
+<header class="site-header" id="nav">
+  <nav class="nav-inner" aria-label="Main">
+    <a href="/" class="logo">Malik AlNajjar</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/#work" data-sec="work">Work</a></li>
+      <li><a href="/#experience" data-sec="experience">Experience</a></li>
+      <li><a href="/#about" data-sec="about">About</a></li>
+      <li><a href="/#contact" data-sec="contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/Malik-AlNajjar-CV.pdf" download class="nav-btn nav-cv" id="navCv" aria-label="Download CV"><svg aria-hidden="true" focusable="false" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/></svg><span>CV</span></a>
+      <a href="/ar/projects/sadeed/" class="nav-btn lang-link" id="langLink" lang="ar" hreflang="ar" aria-label="التبديل إلى العربية"><span>العربية</span></a>
+      <button type="button" class="nav-btn icon-btn" id="themeBtn" aria-label="Toggle light or dark mode" aria-pressed="false"><span class="ic-sun"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span><span class="ic-moon"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></span></button>
+      <button type="button" class="nav-btn icon-btn hamburger" id="hbg" aria-label="Open menu" data-open="Open menu" data-close="Close menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
 
 <main id="main" class="cs-page">
   <article class="container cs-wrap">
-    <a class="cs-back" href="/#projects"><span aria-hidden="true">←</span> All projects</a>
+    <a class="cs-back" href="/#work"><span aria-hidden="true">←</span> All work</a>
     <header class="cs-head">
-      <p class="sec-tag">Case study</p>
+      <p class="eyebrow">Case study</p>
       <h1 class="cs-h1">Sadeed / <span lang="ar">سديد</span></h1>
-      <p class="cs-type">Data Quality &amp; Validation Platform</p>
-      <div class="proj-chips"><span class="proj-award">GASTAT Finalist</span></div>
+      <p class="proj-type">Data quality checks for field surveys</p>
+      <p class="chips"><span class="chip">GASTAT Hackathon national finalist</span></p>
+      <dl class="facts cs-summary">
+        <div><dt>Role</dt><dd>Design, backend, models and the browser extension</dd></div>
+        <div><dt>Team</dt><dd>Built alone</dd></div>
+        <div><dt>When</dt><dd>2026, GASTAT Hackathon</dd></div>
+        <div><dt>Status</dt><dd>National finalist · public repository</dd></div>
+      </dl>
     </header>
 
     <section class="cs-sec" aria-labelledby="cs-problem">
       <h2 id="cs-problem">The problem</h2>
-      <p>Field surveys collect semantic contradictions rigid rule systems cannot see: a 19-year-old "general manager", a respondent with no job but a 12,000 SAR monthly income, work experience exceeding the respondent's age. Unreliable records reach the national data warehouse and are only discovered when re-collection is already expensive.</p>
+      <p>Field surveys collect semantic contradictions rigid rule systems cannot see: a 19-year-old "general manager", a respondent with no job but a 12,000 SAR monthly income, work experience exceeding the respondent's age. Unreliable records reach the data warehouse and are only discovered when re-collection is already expensive.</p>
     </section>
 
-    <section class="cs-sec" aria-labelledby="cs-role">
-      <h2 id="cs-role">My role</h2>
-      <p>I built Sadeed for the GASTAT Hackathon, where it reached the national finals: a browser extension that validates statistical survey records as they are typed.</p>
-      <p>The extension validates each record live through three escalating layers: Great Expectations structural checks, a One-Class SVM gatekeeper that forwards only suspicious records at near-zero cost, and a swappable local LLM (Qwen 2.5 / Mistral 7B via Ollama, few-shot prompted, full Arabic support) that judges semantics and explains each conflict. Redis queues scale it to thousands of forms a day, and an open REST API integrates with any survey platform without modifying agency systems.</p>
+    <section class="cs-sec" aria-labelledby="cs-built">
+      <h2 id="cs-built">What I built</h2>
+      <p>A Chrome extension scans the survey form as it is filled in and marks each field clean or suspect, with a reason. Behind it, a FastAPI service runs each record through three layers: 27 business rules in Great Expectations, a One-Class SVM trained on what normal records look like, and a local LLM served by Ollama that confirms a flag and explains it in a sentence.</p>
+      <p>The rules and the SVM run together first. The LLM is called only when one of them flags a record, so most records cost almost nothing. Everything runs locally in Docker: no API keys and no outside calls.</p>
+      <ul class="tags"><li dir="ltr">FastAPI</li><li dir="ltr">Redis</li><li dir="ltr">Great Expectations</li><li dir="ltr">One-Class SVM</li><li dir="ltr">Ollama</li><li dir="ltr">Docker</li><li dir="ltr">Chrome Extension</li></ul>
     </section>
 
-    <section class="cs-sec" aria-labelledby="cs-stack">
-      <h2 id="cs-stack">Stack</h2>
-      <div class="proj-stack"><span class="stag">FastAPI</span><span class="stag">Redis</span><span class="stag">Great Expectations</span><span class="stag">One-Class SVM</span><span class="stag">Qwen 2.5</span><span class="stag">Ollama</span><span class="stag">Docker</span><span class="stag">Browser Ext.</span></div>
+    <section class="cs-sec" aria-labelledby="cs-decisions">
+      <h2 id="cs-decisions">Decisions and trade-offs</h2>
+      <dl class="decisions">
+        <div><dt>Rules before machine learning</dt><dd>The biggest single gain came from eight cross-field rules, such as salary floors and caps by education level. On a 300-record test they lifted F1 from 0.744 to 0.871. A few lines of domain knowledge beat weeks of prompt work.</dd></div>
+        <div><dt>The LLM confirms, it does not classify</dt><dd>Asking a small local model to judge every record from scratch gave poor recall. I changed its job to reviewing records the first two layers had already flagged, which is a shorter prompt and an easier question. Rule violations are treated as ground truth and the LLM cannot overrule them.</dd></div>
+        <div><dt>A neutral prompt, after the model agreed with everything</dt><dd>My first confirmation prompt said the record had "already been flagged", and the model then confirmed every record, including all 200 normal ones in a 400-record test. Rewriting the prompt to say that flags are often false alarms cut its false positives by two thirds.</dd></div>
+        <div><dt>Explanations in English, for now</dt><dd>I tried Arabic explanations from a 7B model. They were rough and sometimes pointed at the wrong field, which is worse than no explanation, so explanations are in English. Dropping the separate explain call also halved the LLM time per record.</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="cs-wrong">
+      <h2 id="cs-wrong">What went wrong, and the fix</h2>
+      <p>My first evaluation looked excellent: F1 0.970. It was misleading. The real records were scored against the same rules used to label them, and the handful of synthetic anomalies matched my own examples. I built independent tests of 300 and 400 generated records across 10 anomaly types, and the honest picture was F1 0.744, with four in ten anomalies slipping through. Every number on this page comes from those larger tests or from the 70 real records.</p>
     </section>
 
     <section class="cs-sec" aria-labelledby="cs-result">
       <h2 id="cs-result">Result</h2>
-      <p>Anomaly detection rose from 23% with rules alone (F1 0.374) to 87.5% (F1 0.829 on real Labour Force Survey records) at over 97% precision with fewer than 5 false positives. Citizen data never leaves the government network. Qualified to the national GASTAT Hackathon finals.</p>
-      <ul class="cs-stats">
-        <li><span class="cs-num">87.5%</span><span class="cs-lbl">anomaly detection, up from 23% with rules alone</span></li>
-        <li><span class="cs-num">0.829</span><span class="cs-lbl">F1 on real Labour Force Survey records, up from 0.374</span></li>
-        <li><span class="cs-num">97%+</span><span class="cs-lbl">precision, with fewer than 5 false positives</span></li>
-        <li><span class="cs-num">Zero</span><span class="cs-lbl">data leaving the government network</span></li>
+      <p>On 400 generated records (200 normal, 200 anomalous, 10 anomaly types), rules alone caught 23% of anomalies (F1 0.374). Rules plus the SVM caught 87.5% at over 97% precision, with 4 false positives. On 70 real Labour Force Survey records, 19 of them anomalous, the full pipeline scored F1 0.829. Sadeed reached the national finals of the GASTAT Hackathon.</p>
+      <ul class="stats cs-stats">
+        <li><span class="stat-num"><bdi>87.5%</bdi></span><span class="stat-lbl">of anomalies caught on 400 test records, up from 23% with rules alone</span></li>
+        <li><span class="stat-num"><bdi>0.829</bdi></span><span class="stat-lbl">F1 on 70 real Labour Force Survey records</span></li>
+        <li><span class="stat-num"><bdi>97%+</bdi></span><span class="stat-lbl">precision, with 4 false positives in 400 records</span></li>
+        <li><span class="stat-num"><bdi>Zero</bdi></span><span class="stat-lbl">data leaving the government network</span></li>
       </ul>
     </section>
 
-    <section class="cs-sec" aria-labelledby="cs-shots">
-      <h2 id="cs-shots">Architecture</h2>
-
+    <section class="cs-sec" aria-labelledby="cs-architecture">
+      <h2 id="cs-architecture">Architecture</h2>
       <div class="cs-flow"><ol class="flow" aria-label="Sadeed architecture">
-            <li><span class="flow-role">Capture</span><span class="flow-node">Browser extension</span></li>
-            <li><span class="flow-role">Layer 1</span><span class="flow-node">Great Expectations</span></li>
-            <li><span class="flow-role">Layer 2</span><span class="flow-node">One-Class SVM</span></li>
-            <li><span class="flow-role">Layer 3</span><span class="flow-node">Qwen 2.5 · Ollama</span></li>
-            <li><span class="flow-role">Result</span><span class="flow-node">Detection 23% → 87.5%</span></li>
-          </ol></div>
+          <li><span class="flow-role">Capture</span><span class="flow-node">Chrome extension</span></li>
+          <li><span class="flow-role">Layer 1</span><span class="flow-node">Great Expectations · 27 rules</span></li>
+          <li><span class="flow-role">Layer 2</span><span class="flow-node">One-Class SVM</span></li>
+          <li><span class="flow-role">Layer 3</span><span class="flow-node">Local LLM via Ollama</span></li>
+          <li><span class="flow-role">Cache</span><span class="flow-node">Redis</span></li>
+        </ol></div>
     </section>
 
     <section class="cs-sec" aria-labelledby="cs-links">
       <h2 id="cs-links">Links</h2>
-      <div class="proj-links">
-        <a href="https://github.com/malikaalnajjar/Sadeed_GAStat_Hackathon" target="_blank" rel="noopener noreferrer" class="proj-link"><svg class="pl-ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> View on GitHub <span aria-hidden="true">↗</span></a>
-      </div>
+      <p class="proj-links">
+        <a href="https://github.com/malikaalnajjar/Sadeed_GAStat_Hackathon" target="_blank" rel="noopener noreferrer" class="link-out">View on GitHub <svg class="ext-ic" width="14" height="14" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </p>
     </section>
 
     <section class="cs-more" aria-labelledby="cs-more">
@@ -137,16 +145,12 @@
   </article>
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-divider"></div>
-    <p class="footer-copy">Designed and built by <span>Malik AlNajjar</span> · 2026</p>
-    <p class="footer-built">Software Engineer · Jeddah, Saudi Arabia</p>
-    <a href="mailto:malik-naj@hotmail.com" class="footer-email">malik-naj@hotmail.com</a>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Designed and built by Malik AlNajjar · Software Engineer · Jeddah, Saudi Arabia</p>
+    <p class="footer-links"><a href="mailto:malik-naj@hotmail.com" dir="ltr">malik-naj@hotmail.com</a><a href="https://linkedin.com/in/malik-alnajjar" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/malikaalnajjar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
   </div>
 </footer>
-
-<button type="button" class="stbtn" id="stbtn" aria-label="Back to top">↑</button>
 
 <script src="/site.js" defer></script>
 </body>

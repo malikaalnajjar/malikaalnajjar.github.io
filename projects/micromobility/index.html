@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Plain-http visits stay on http unless something upgrades them. The script's sha256 is
-       allowed in _headers (Content-Security-Policy): change both together -->
-  <script>if(location.protocol==='http:'&&/(^|\.)malikalnajjar\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
+  <!-- This line's sha256 is allowed in _headers (Content-Security-Policy): change both together -->
+  <script>if(location.protocol==='http:'&&/(^|\.)malikalnajjar\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
   <title>MicroMobility Platform: Case study | Malik AlNajjar</title>
-  <meta name="description" content="Case study: the booking, check-in and point-of-sale platform Malik AlNajjar built and operates for MicroMobility in Jeddah. 99% of 13,000+ bookings are made online.">
+  <meta name="description" content="Case study: the booking, check-in and point-of-sale platform Malik AlNajjar built alone and operates for MicroMobility in Jeddah. 99% of 13,000+ bookings are made online.">
   <meta name="author" content="Malik AlNajjar">
   <link rel="canonical" href="https://malikalnajjar.com/projects/micromobility/">
   <link rel="alternate" hreflang="en" href="https://malikalnajjar.com/projects/micromobility/">
   <link rel="alternate" hreflang="ar" href="https://malikalnajjar.com/ar/projects/micromobility/">
   <link rel="alternate" hreflang="x-default" href="https://malikalnajjar.com/projects/micromobility/">
-  <meta name="theme-color" content="#030803" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#fafcfa" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f0c">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -27,57 +26,56 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_SA">
   <meta property="og:title" content="MicroMobility Platform: Case study | Malik AlNajjar">
-  <meta property="og:description" content="Case study: the booking, check-in and point-of-sale platform Malik AlNajjar built and operates for MicroMobility in Jeddah. 99% of 13,000+ bookings are made online.">
+  <meta property="og:description" content="Case study: the booking, check-in and point-of-sale platform Malik AlNajjar built alone and operates for MicroMobility in Jeddah. 99% of 13,000+ bookings are made online.">
   <meta property="og:image" content="https://malikalnajjar.com/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Malik AlNajjar, Software Engineer at MicroMobility and IT Co-op Trainee at Sela, Jeddah">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MicroMobility Platform: Case study | Malik AlNajjar">
-  <meta name="twitter:description" content="Case study: the booking, check-in and point-of-sale platform Malik AlNajjar built and operates for MicroMobility in Jeddah. 99% of 13,000+ bookings are made online.">
+  <meta name="twitter:description" content="Case study: the booking, check-in and point-of-sale platform Malik AlNajjar built alone and operates for MicroMobility in Jeddah. 99% of 13,000+ bookings are made online.">
   <meta name="twitter:image" content="https://malikalnajjar.com/og-banner.png">
   <meta name="twitter:image:alt" content="Malik AlNajjar, Software Engineer at MicroMobility and IT Co-op Trainee at Sela, Jeddah">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jetbrains-mono-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MicroMobility Platform: Case study","description":"Case study: the booking, check-in and point-of-sale platform Malik AlNajjar built alone and operates for MicroMobility in Jeddah. 99% of 13,000+ bookings are made online.","inLanguage":"en","dateModified":"2026-12-21","url":"https://malikalnajjar.com/projects/micromobility/","author":{"@type":"Person","@id":"https://malikalnajjar.com/#person","name":"Malik AlNajjar","url":"https://malikalnajjar.com/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<noscript><style>.fi{opacity:1!important;transform:none!important}</style></noscript>
-
-<div id="progress"></div>
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
 <canvas id="canvas-bg" aria-hidden="true"></canvas>
 
-<nav id="nav" aria-label="Main">
-  <a href="/" class="logo" aria-label="MAN, Malik AlNajjar">MAN</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="/#about" data-sec="about">About</a></li>
-    <li><a href="/#experience" data-sec="experience">Experience</a></li>
-    <li><a href="/#projects" data-sec="projects">Projects</a></li>
-    <li><a href="/#skills" data-sec="skills">Skills</a></li>
-    <li><a href="/#certifications" data-sec="certifications">Certs</a></li>
-    <li><a href="/#leadership" data-sec="leadership">Leadership</a></li>
-    <li><a href="/#awards" data-sec="awards">Awards</a></li>
-    <li><a href="/#contact" class="nav-cta" data-sec="contact">Contact</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="/Malik-AlNajjar-CV.pdf" download class="nav-cv" id="navCv" aria-label="Download CV"><svg aria-hidden="true" focusable="false" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/></svg><span>CV</span></a>
-    <a href="/ar/projects/micromobility/" class="theme-btn lang-link" id="langLink" lang="ar" hreflang="ar" aria-label="التبديل إلى العربية"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg><span>العربية</span></a>
-    <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle light or dark mode" aria-pressed="false"><span class="ic-sun"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span><span class="ic-moon"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></span></button>
-    <button type="button" class="hamburger" id="hbg" aria-label="Open menu" data-open="Open menu" data-close="Close menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
-  </div>
-</nav>
+<header class="site-header" id="nav">
+  <nav class="nav-inner" aria-label="Main">
+    <a href="/" class="logo">Malik AlNajjar</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/#work" data-sec="work">Work</a></li>
+      <li><a href="/#experience" data-sec="experience">Experience</a></li>
+      <li><a href="/#about" data-sec="about">About</a></li>
+      <li><a href="/#contact" data-sec="contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/Malik-AlNajjar-CV.pdf" download class="nav-btn nav-cv" id="navCv" aria-label="Download CV"><svg aria-hidden="true" focusable="false" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/></svg><span>CV</span></a>
+      <a href="/ar/projects/micromobility/" class="nav-btn lang-link" id="langLink" lang="ar" hreflang="ar" aria-label="التبديل إلى العربية"><span>العربية</span></a>
+      <button type="button" class="nav-btn icon-btn" id="themeBtn" aria-label="Toggle light or dark mode" aria-pressed="false"><span class="ic-sun"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span><span class="ic-moon"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></span></button>
+      <button type="button" class="nav-btn icon-btn hamburger" id="hbg" aria-label="Open menu" data-open="Open menu" data-close="Close menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
 
 <main id="main" class="cs-page">
   <article class="container cs-wrap">
-    <a class="cs-back" href="/#projects"><span aria-hidden="true">←</span> All projects</a>
+    <a class="cs-back" href="/#work"><span aria-hidden="true">←</span> All work</a>
     <header class="cs-head">
-      <p class="sec-tag">Case study</p>
+      <p class="eyebrow">Case study</p>
       <h1 class="cs-h1">MicroMobility Platform</h1>
-      <p class="cs-type">Booking, Check-in &amp; POS Platform · PWA</p>
-      <div class="proj-chips"><span class="proj-award">Live in Production</span></div>
+      <p class="proj-type">Booking, check-in and point-of-sale platform · PWA</p>
+      <p class="chips"><span class="chip chip-live">Live in production</span></p>
+      <dl class="facts cs-summary">
+        <div><dt>Role</dt><dd>Software Engineer: design, build, testing, deployment and on-site operations</dd></div>
+        <div><dt>Team</dt><dd>Built alone</dd></div>
+        <div><dt>When</dt><dd>Jun 2026 to present</dd></div>
+        <div><dt>Status</dt><dd>Live at experiences.micromobility.sa</dd></div>
+      </dl>
     </header>
 
     <section class="cs-sec" aria-labelledby="cs-problem">
@@ -85,68 +83,78 @@
       <p>Replace paper queues at a real rental operation: bookings, waivers, check-in and payments on busy ride nights, across several staff phones at once, with customer data locked down.</p>
     </section>
 
-    <section class="cs-sec" aria-labelledby="cs-role">
-      <h2 id="cs-role">My role</h2>
-      <p>Software Engineer at MicroMobility since Jun 2026. I built and operate the platform, and I lead on-site operations at JCC Open Sports Day twice a week, with 8 staff serving 500+ customers a day.</p>
-      <p>One vanilla-JavaScript PWA for riders and staff on Supabase: Postgres with row-level security and staff-only functions, realtime updates instead of polling, and a service worker for install and offline resilience. Cloudflare Pages Functions sign the Apple Wallet passes, and every change passes lint, type and translation checks plus a Playwright suite that stubs the database, so tests never touch production.</p>
-      <p>I also built the cycling community's membership, Saturday Ride booking and blood donation registration flows.</p>
+    <section class="cs-sec" aria-labelledby="cs-built">
+      <h2 id="cs-built">What I built</h2>
+      <p>One progressive web app serves both sides. Riders pick a session, sign the waiver, book and receive an Apple or Google Wallet pass, in any of 10 languages. Staff sign in to the same app and run check-in, point of sale, inventory, refunds and reports from their own phones, and every phone sees a change as it happens.</p>
+      <p>I also built the cycling community's membership, Saturday Ride booking and blood donation registration flows, and I lead on-site operations at the Jeddah Corniche Circuit (JCC) Open Sports Day twice a week, with 8 staff serving 500+ customers a day. I use what I build, next to the people it is built for.</p>
+      <ul class="tags"><li dir="ltr">Supabase</li><li dir="ltr">PostgreSQL</li><li dir="ltr">JavaScript</li><li dir="ltr">PWA</li><li dir="ltr">Cloudflare Pages</li><li dir="ltr">Playwright</li><li dir="ltr">GitHub Actions</li></ul>
     </section>
 
-    <section class="cs-sec" aria-labelledby="cs-stack">
-      <h2 id="cs-stack">Stack</h2>
-      <div class="proj-stack"><span class="stag">Supabase</span><span class="stag">PostgreSQL</span><span class="stag">JavaScript</span><span class="stag">PWA</span><span class="stag">Cloudflare Pages</span><span class="stag">Playwright</span><span class="stag">GitHub Actions</span></div>
+    <section class="cs-sec" aria-labelledby="cs-decisions">
+      <h2 id="cs-decisions">Decisions and trade-offs</h2>
+      <dl class="decisions">
+        <div><dt>One vanilla JavaScript app, no framework</dt><dd>The app is plain JavaScript on Supabase, minified by a build script I wrote. Staff code is split into its own file so riders never download it, and the build fails if the rider page passes 250 KB gzipped. The cost: buttons call functions by name, so a misspelt name would only fail at tap time. The build now checks every handler name and fails first.</dd></div>
+        <div><dt>The database enforces access, not the app</dt><dd>Every table has row-level security. Riders never read tables directly: they call database functions that check a token, and the public queue is a view with no personal data. Customer records are staff-only. The cost: every new rider-side write needs its own function and migration.</dd></div>
+        <div><dt>Tests cannot reach production</dt><dd>The 3,600+ Playwright tests run against a stubbed database. The test configuration makes the real database host fail to resolve, so a test page that forgets its stub fails at once and never touches customer data.</dd></div>
+        <div><dt>CI is the only way to deploy</dt><dd>A push to main runs lint, type and translation checks, a build freshness check and the full test suite. Only a green run uploads to Cloudflare; a red run ships nothing.</dd></div>
+        <div><dt>Open tabs learn about a deployment</dt><dd>Staff phones keep the app open for hours. The service worker serves the saved page first for speed, checks for a new version every hour, and shows a refresh bar when one is ready.</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="cs-wrong">
+      <h2 id="cs-wrong">What went wrong, and the fix</h2>
+      <p>In September 2026 staff could not add riders for three days. I had re-created a database function from its stored body, which silently dropped the attribute that lets it run with elevated rights. I restored it, then wrote a drift check that runs after any migration touching a function and prints one row for every function whose attributes changed.</p>
     </section>
 
     <section class="cs-sec" aria-labelledby="cs-result">
       <h2 id="cs-result">Result</h2>
-      <p>The platform replaced paper queues, and almost every booking is now made online. Riders book in 10 languages with Apple and Google Wallet passes, and every bike and locker is linked to its customer with a QR code and number system.</p>
-      <ul class="cs-stats">
-        <li><span class="cs-num">99%</span><span class="cs-lbl">of 13,000+ bookings are made online</span></li>
-        <li><span class="cs-num">Almost 5x</span><span class="cs-lbl">monthly bookings, July to November</span></li>
-        <li><span class="cs-num">94%</span><span class="cs-lbl">of 2,500+ ratings are 9 or 10 out of 10</span></li>
-        <li><span class="cs-num">46%</span><span class="cs-lbl">of 2,800 riders came back for another ride</span></li>
-        <li><span class="cs-num">230+</span><span class="cs-lbl">PostgreSQL tables, all with row-level security</span></li>
-        <li><span class="cs-num">3,600+</span><span class="cs-lbl">automated Playwright tests gate every deployment</span></li>
-        <li><span class="cs-num">1,000+</span><span class="cs-lbl">community membership applications</span></li>
-        <li><span class="cs-num">3,200+</span><span class="cs-lbl">check-ins across 82 community rides and events</span></li>
+      <p>The platform replaced paper queues, and almost every booking is now made online. Every bike and locker is linked to its customer with a QR code and number system across 150+ bikes.</p>
+      <ul class="stats cs-stats">
+        <li><span class="stat-num"><bdi>99%</bdi></span><span class="stat-lbl">of 13,000+ bookings are made online</span></li>
+        <li><span class="stat-num"><bdi>Almost 5x</bdi></span><span class="stat-lbl">monthly bookings, July to November</span></li>
+        <li><span class="stat-num"><bdi>94%</bdi></span><span class="stat-lbl">of 2,500+ ratings are 9 or 10 out of 10</span></li>
+        <li><span class="stat-num"><bdi>46%</bdi></span><span class="stat-lbl">of 2,800 riders came back for another ride</span></li>
+        <li><span class="stat-num"><bdi>230+</bdi></span><span class="stat-lbl">PostgreSQL tables, all with row-level security</span></li>
+        <li><span class="stat-num"><bdi>3,600+</bdi></span><span class="stat-lbl">automated Playwright tests gate every deployment</span></li>
+        <li><span class="stat-num"><bdi>1,000+</bdi></span><span class="stat-lbl">community membership applications</span></li>
+        <li><span class="stat-num"><bdi>3,200+</bdi></span><span class="stat-lbl">check-ins across 82 community rides and events</span></li>
       </ul>
-      <p class="cs-note">Figures as of 18 Dec 2026.</p>
+      <p class="note">Figures as of 18 Dec 2026.</p>
     </section>
 
     <section class="cs-sec" aria-labelledby="cs-shots">
-      <h2 id="cs-shots">Screenshots</h2>
-      <figure class="cs-fig narrow"><img src="/mm-app.webp" width="600" height="800" loading="lazy" decoding="async" alt="MicroMobility booking app on a phone: the event picker, with Open Sports Day at Jeddah Corniche Circuit"><figcaption>The event picker in the booking app</figcaption></figure>
-
+      <h2 id="cs-shots">Screens</h2>
+      <div class="cs-figs">
+      <figure class="cs-fig narrow"><img src="/mm-app.webp" width="600" height="800" loading="lazy" decoding="async" alt="MicroMobility booking app on a phone: the event picker, with Open Sports Day at Jeddah Corniche Circuit"><figcaption>The event picker</figcaption></figure>
+      <figure class="cs-fig narrow"><img src="/assets/work/mm-signin-en.webp" width="585" height="996" loading="lazy" decoding="async" alt="MicroMobility app sign-in screen in English"><figcaption>Sign-in, in English</figcaption></figure>
+      <figure class="cs-fig narrow"><img src="/assets/work/mm-signin-ar.webp" width="585" height="996" loading="lazy" decoding="async" alt="MicroMobility app sign-in screen in Arabic, laid out right to left"><figcaption>The same screen in Arabic</figcaption></figure>
+      </div>
     </section>
 
     <section class="cs-sec" aria-labelledby="cs-links">
       <h2 id="cs-links">Links</h2>
-      <div class="proj-links">
-        <a href="https://experiences.micromobility.sa/" target="_blank" rel="noopener noreferrer" class="proj-link"><svg class="pl-ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg> View Live <span aria-hidden="true">↗</span></a>
-      </div>
+      <p class="proj-links">
+        <a href="https://experiences.micromobility.sa/" target="_blank" rel="noopener noreferrer" class="link-out">Open the live platform <svg class="ext-ic" width="14" height="14" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </p>
     </section>
 
     <section class="cs-more" aria-labelledby="cs-more">
       <h2 id="cs-more">More case studies</h2>
       <ul>
-        <li><a href="/projects/auj/">AUJ <span aria-hidden="true">→</span></a></li>
         <li><a href="/projects/sadeed/">Sadeed <span aria-hidden="true">→</span></a></li>
+        <li><a href="/projects/auj/">AUJ <span aria-hidden="true">→</span></a></li>
         <li><a href="/projects/tayseer/">Tayseer <span aria-hidden="true">→</span></a></li>
       </ul>
     </section>
   </article>
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-divider"></div>
-    <p class="footer-copy">Designed and built by <span>Malik AlNajjar</span> · 2026</p>
-    <p class="footer-built">Software Engineer · Jeddah, Saudi Arabia</p>
-    <a href="mailto:malik-naj@hotmail.com" class="footer-email">malik-naj@hotmail.com</a>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Designed and built by Malik AlNajjar · Software Engineer · Jeddah, Saudi Arabia</p>
+    <p class="footer-links"><a href="mailto:malik-naj@hotmail.com" dir="ltr">malik-naj@hotmail.com</a><a href="https://linkedin.com/in/malik-alnajjar" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/malikaalnajjar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
   </div>
 </footer>
-
-<button type="button" class="stbtn" id="stbtn" aria-label="Back to top">↑</button>
 
 <script src="/site.js" defer></script>
 </body>

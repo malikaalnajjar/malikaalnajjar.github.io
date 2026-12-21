@@ -1,4 +1,3 @@
-// GENERATED COPY at /site.js: edit src/site.js and run npm run build.
 // The pages' scripts. Kept in a file so the site's
 // Content-Security-Policy (_headers) can refuse inline scripts and inline event handlers:
 // buttons are wired up with addEventListener below, never with onclick= in the HTML.
@@ -65,107 +64,46 @@ function draw(){
 }
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ init(); draw(); }
 
-
 const AR=document.documentElement.lang==='ar';
+const REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ── SCROLL PROGRESS ──
-const prog=document.getElementById('progress');
-function updateProgress(){
-  const s=document.documentElement.scrollTop||document.body.scrollTop;
-  const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
-  prog.style.width=(h>0?s/h*100:0)+'%';
-}
-
-// ── NAV ACTIVE + SCROLL ──
-const nav=document.getElementById('nav');
-const stbtn=document.getElementById('stbtn');
+// ── NAV: mark the section in view ──
 const sections=document.querySelectorAll('main > section[id]');
 const navAs=document.querySelectorAll('.nav-links a[data-sec]');
 function markActive(){
   if(!sections.length) return;
   let cur='';
-  sections.forEach(s=>{ if(scrollY>=s.offsetTop-120)cur=s.id; });
+  sections.forEach(s=>{ if(scrollY>=s.offsetTop-140)cur=s.id; });
   navAs.forEach(a=>{ const on=a.dataset.sec===cur; a.classList.toggle('active',on); if(on)a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
 }
-window.addEventListener('scroll',()=>{
-  updateProgress();
-  nav.classList.toggle('scrolled',scrollY>50);
-  stbtn.classList.toggle('show',scrollY>500);
-  markActive();
-},{ passive:true });
+window.addEventListener('scroll',markActive,{ passive:true });
 
-// ── HAMBURGER ──
+// ── MENU (phones): a panel under the header; the language, CV and theme buttons stay in reach ──
 const hbg=document.getElementById('hbg');
 const nl=document.getElementById('navLinks');
 function setMenu(open){
-  hbg.classList.toggle('open',open); nl.classList.toggle('open',open); document.body.classList.toggle('nav-open',open);
+  nl.classList.toggle('open',open);
   hbg.setAttribute('aria-expanded',open); hbg.setAttribute('aria-label',open?hbg.dataset.close:hbg.dataset.open);
 }
 hbg.addEventListener('click',()=>setMenu(!nl.classList.contains('open')));
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&nl.classList.contains('open')){ setMenu(false); hbg.focus(); } });
 nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ setMenu(false); setTimeout(markActive,400); }));
 
-// ── STAT COUNTERS ──
-const REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function animCount(el,raw,dur){
-  if(REDUCED||!/^[\d.]/.test(raw)) return; // labels like "Top 15" stay as written
-  const isFloat=raw.includes('.');
-  const num=parseFloat(raw);
-  const suf=raw.replace(/[\d.]/g,'');
-  const start=Date.now();
-  const tick=()=>{
-    const p=Math.min((Date.now()-start)/dur,1);
-    const e=1-Math.pow(1-p,3);
-    el.textContent=(isFloat?( num*e).toFixed(2):Math.floor(num*e))+suf;
-    if(p<1)requestAnimationFrame(tick);
-    else el.textContent=raw;
-  };
-  tick();
-}
-const statObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      const numEl=e.target.querySelector('.stat-num');
-      if(numEl&&!e.target.dataset.counted){
-        e.target.dataset.counted='1';
-        animCount(numEl,numEl.textContent,1400);
-      }
-    }
-  });
-},{threshold:.5});
-document.querySelectorAll('.stat-box').forEach(b=>statObs.observe(b));
-
-// ── SCROLL ANIMATIONS ──
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
-},{threshold:.1});
-document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
-
-// ── THEME TOGGLE ──
-// Follows the visitor's system setting until they pick one with the button; then their choice wins.
+// ── THEME ── dark unless the visitor picks light with the button; the choice is remembered.
+// The line in each page's <head> applies a stored choice before the first paint.
 const themeBtn=document.getElementById('themeBtn');
-const sysLight=window.matchMedia('(prefers-color-scheme: light)');
+const root=document.documentElement;
 function setTheme(light){
-  document.body.classList.toggle('light',light);
+  root.classList.toggle('light',light);
   themeBtn.setAttribute('aria-pressed',light);
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',light?'#fafcfa':'#030803'));
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',light?'#f6f8f6':'#0b0f0c'));
 }
-function storedTheme(){ try{ return localStorage.getItem('theme'); }catch(e){ return null; } }
-setTheme(storedTheme()?storedTheme()==='light':sysLight.matches);
-sysLight.addEventListener('change',e=>{ if(!storedTheme()) setTheme(e.matches); });
+setTheme(root.classList.contains('light'));
 themeBtn.addEventListener('click',()=>{
-  const light=!document.body.classList.contains('light');
+  const light=!root.classList.contains('light');
   setTheme(light);
   try{ localStorage.setItem('theme',light?'light':'dark'); }catch(e){}
 });
-
-// ── CASE STUDY TOGGLE (cards without their own page) ──
-document.querySelectorAll('.cs-toggle').forEach(btn=>btn.addEventListener('click',()=>{
-  const body=btn.nextElementSibling;
-  const open=body.classList.toggle('open');
-  btn.classList.toggle('open',open);
-  btn.setAttribute('aria-expanded',open);
-}));
 
 // ── CONTACT FORM ──
 // Without JavaScript the form posts to Formspree as a plain form and the browser checks the
@@ -197,11 +135,6 @@ if(cform){
   });
 }
 
-// ── PHOTO FALLBACK ──
-const profileImg=document.getElementById('profile-img');
-const fallback=document.getElementById('photo-fallback');
-if(profileImg){ profileImg.onerror=()=>{ profileImg.style.display='none'; if(fallback)fallback.style.display='flex'; }; }
-
 // ── CERT LOGO FALLBACKS ── the issuer's name is written only if its logo fails to load
 document.querySelectorAll('.cert-logo img').forEach(img=>{
   img.onerror=function(){
@@ -210,30 +143,8 @@ document.querySelectorAll('.cert-logo img').forEach(img=>{
   };
 });
 
-// ── MOUSE PARALLAX + PHOTO 3D TILT ── (pointer devices only, and not with reduced motion)
-if(!REDUCED&&window.matchMedia('(hover: hover)').matches){
-  const o1=document.querySelector('.orb1'), o2=document.querySelector('.orb2');
-  document.addEventListener('mousemove',e=>{
-    const x=(e.clientX/innerWidth-.5)*22,y=(e.clientY/innerHeight-.5)*22;
-    o1.style.transform=`translate(${x*.4}px,${y*.4}px)`;
-    o2.style.transform=`translate(${-x*.3}px,${-y*.3}px)`;
-  },{passive:true});
-  const wrap=document.querySelector('.photo-wrap'), hero=document.querySelector('.hero-photo');
-  if(wrap&&hero){
-    hero.addEventListener('mousemove',e=>{
-      const r=wrap.getBoundingClientRect();
-      const x=(e.clientX-r.left-r.width/2)/(r.width/2);
-      const y=(e.clientY-r.top-r.height/2)/(r.height/2);
-      wrap.style.transform=`perspective(700px) rotateY(${x*9}deg) rotateX(${-y*9}deg) scale(1.03)`;
-    });
-    hero.addEventListener('mouseleave',()=>{ wrap.style.transform=''; });
-  }
-}
-
-stbtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:REDUCED?'auto':'smooth'}));
-
 // Old shared links used ?lang=ar on the English page: send them to the Arabic page.
 if(!AR&&new URLSearchParams(location.search).get('lang')==='ar'&&document.getElementById('langLink')){
   location.replace(document.getElementById('langLink').getAttribute('href')+location.hash);
 }
-updateProgress(); markActive();
+markActive();

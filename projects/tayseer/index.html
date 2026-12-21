@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Plain-http visits stay on http unless something upgrades them. The script's sha256 is
-       allowed in _headers (Content-Security-Policy): change both together -->
-  <script>if(location.protocol==='http:'&&/(^|\.)malikalnajjar\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
+  <!-- This line's sha256 is allowed in _headers (Content-Security-Policy): change both together -->
+  <script>if(location.protocol==='http:'&&/(^|\.)malikalnajjar\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
   <title>Tayseer / تيسير: Case study | Malik AlNajjar</title>
   <meta name="description" content="Case study: Tayseer, an autonomous smart wheelchair and travel assistant app for airports. Ranked Top 15 of 500+ teams at GACA's AVITHON 2025.">
   <meta name="author" content="Malik AlNajjar">
@@ -13,8 +12,8 @@
   <link rel="alternate" hreflang="en" href="https://malikalnajjar.com/projects/tayseer/">
   <link rel="alternate" hreflang="ar" href="https://malikalnajjar.com/ar/projects/tayseer/">
   <link rel="alternate" hreflang="x-default" href="https://malikalnajjar.com/projects/tayseer/">
-  <meta name="theme-color" content="#030803" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#fafcfa" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f0c">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -38,46 +37,45 @@
   <meta name="twitter:image" content="https://malikalnajjar.com/og-banner.png">
   <meta name="twitter:image:alt" content="Malik AlNajjar, Software Engineer at MicroMobility and IT Co-op Trainee at Sela, Jeddah">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jetbrains-mono-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Tayseer / تيسير: Case study","description":"Case study: Tayseer, an autonomous smart wheelchair and travel assistant app for airports. Ranked Top 15 of 500+ teams at GACA's AVITHON 2025.","inLanguage":"en","dateModified":"2026-12-21","url":"https://malikalnajjar.com/projects/tayseer/","author":{"@type":"Person","@id":"https://malikalnajjar.com/#person","name":"Malik AlNajjar","url":"https://malikalnajjar.com/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<noscript><style>.fi{opacity:1!important;transform:none!important}</style></noscript>
-
-<div id="progress"></div>
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
 <canvas id="canvas-bg" aria-hidden="true"></canvas>
 
-<nav id="nav" aria-label="Main">
-  <a href="/" class="logo" aria-label="MAN, Malik AlNajjar">MAN</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="/#about" data-sec="about">About</a></li>
-    <li><a href="/#experience" data-sec="experience">Experience</a></li>
-    <li><a href="/#projects" data-sec="projects">Projects</a></li>
-    <li><a href="/#skills" data-sec="skills">Skills</a></li>
-    <li><a href="/#certifications" data-sec="certifications">Certs</a></li>
-    <li><a href="/#leadership" data-sec="leadership">Leadership</a></li>
-    <li><a href="/#awards" data-sec="awards">Awards</a></li>
-    <li><a href="/#contact" class="nav-cta" data-sec="contact">Contact</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="/Malik-AlNajjar-CV.pdf" download class="nav-cv" id="navCv" aria-label="Download CV"><svg aria-hidden="true" focusable="false" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/></svg><span>CV</span></a>
-    <a href="/ar/projects/tayseer/" class="theme-btn lang-link" id="langLink" lang="ar" hreflang="ar" aria-label="التبديل إلى العربية"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg><span>العربية</span></a>
-    <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle light or dark mode" aria-pressed="false"><span class="ic-sun"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span><span class="ic-moon"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></span></button>
-    <button type="button" class="hamburger" id="hbg" aria-label="Open menu" data-open="Open menu" data-close="Close menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
-  </div>
-</nav>
+<header class="site-header" id="nav">
+  <nav class="nav-inner" aria-label="Main">
+    <a href="/" class="logo">Malik AlNajjar</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/#work" data-sec="work">Work</a></li>
+      <li><a href="/#experience" data-sec="experience">Experience</a></li>
+      <li><a href="/#about" data-sec="about">About</a></li>
+      <li><a href="/#contact" data-sec="contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/Malik-AlNajjar-CV.pdf" download class="nav-btn nav-cv" id="navCv" aria-label="Download CV"><svg aria-hidden="true" focusable="false" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/></svg><span>CV</span></a>
+      <a href="/ar/projects/tayseer/" class="nav-btn lang-link" id="langLink" lang="ar" hreflang="ar" aria-label="التبديل إلى العربية"><span>العربية</span></a>
+      <button type="button" class="nav-btn icon-btn" id="themeBtn" aria-label="Toggle light or dark mode" aria-pressed="false"><span class="ic-sun"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span><span class="ic-moon"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></span></button>
+      <button type="button" class="nav-btn icon-btn hamburger" id="hbg" aria-label="Open menu" data-open="Open menu" data-close="Close menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
 
 <main id="main" class="cs-page">
   <article class="container cs-wrap">
-    <a class="cs-back" href="/#projects"><span aria-hidden="true">←</span> All projects</a>
+    <a class="cs-back" href="/#work"><span aria-hidden="true">←</span> All work</a>
     <header class="cs-head">
-      <p class="sec-tag">Case study</p>
+      <p class="eyebrow">Case study</p>
       <h1 class="cs-h1">Tayseer / <span lang="ar">تيسير</span></h1>
-      <p class="cs-type">Autonomous Smart Wheelchair + Travel Assistant App · AVITHON 2025 (GACA)</p>
-      <div class="proj-chips"><span class="proj-award">Top 15 / 500+ Teams</span><span class="proj-priv">Private repo, demo on request</span></div>
+      <p class="proj-type">Autonomous wheelchair and travel assistant · AVITHON 2025 (GACA)</p>
+      <p class="chips"><span class="chip">Top 15 of 500+ teams</span><span class="chip chip-quiet">Private repo, demo on request</span></p>
+      <dl class="facts cs-summary">
+        <div><dt>Role</dt><dd>Data scientist</dd></div>
+        <div><dt>Team</dt><dd>Five members</dd></div>
+        <div><dt>When</dt><dd>Jul 2025, AVITHON 2025 (GACA)</dd></div>
+        <div><dt>Status</dt><dd>Hackathon entry · Top 15 of 500+ teams</dd></div>
+      </dl>
     </header>
 
     <section class="cs-sec" aria-labelledby="cs-problem">
@@ -85,67 +83,57 @@
       <p>Airports overwhelm travellers with disabilities: manual assistance is slow, unreliable, or unavailable at peak times, and existing wheelchairs offer no independence, leaving elderly, blind, deaf, and mobility-impaired passengers lost, dependent on others, and anxious about missing flights or medical emergencies.</p>
     </section>
 
-    <section class="cs-sec" aria-labelledby="cs-role">
-      <h2 id="cs-role">My role</h2>
-      <p>Data scientist on a five-member team at AVITHON 2025, the hackathon of the General Authority of Civil Aviation (GACA).</p>
-      <p>We built an autonomous wheelchair fusing ROS mapping, LiDAR, a RealSense depth camera, and wheel encoders on Jetson Nano edge AI, paired with a tablet travel assistant offering smart routing, emergency monitoring, and adaptive communication, bookable through airline websites. Security by design: TLS 1.3 in transit, AES-256 at rest, MFA with role-based access, auto-deletion of personal data post-boarding, manual override, and offline operation.</p>
-    </section>
-
-    <section class="cs-sec" aria-labelledby="cs-stack">
-      <h2 id="cs-stack">Stack</h2>
-      <div class="proj-stack"><span class="stag">Jetson Nano</span><span class="stag">ROS</span><span class="stag">LiDAR</span><span class="stag">RealSense</span><span class="stag">Edge AI</span><span class="stag">TLS 1.3</span><span class="stag">AES-256</span><span class="stag">Python</span></div>
+    <section class="cs-sec" aria-labelledby="cs-built">
+      <h2 id="cs-built">What I built</h2>
+      <p>I was the data scientist on a five-member team at AVITHON 2025, the hackathon of the General Authority of Civil Aviation (GACA).</p>
+      <p>The design pairs an autonomous wheelchair (ROS mapping with LiDAR, a RealSense depth camera and wheel encoders on a Jetson Nano) with a tablet travel assistant for routing, emergency monitoring and adaptive communication for deaf and blind travellers. Personal data is deleted automatically after boarding.</p>
+      <ul class="tags"><li dir="ltr">Jetson Nano</li><li dir="ltr">ROS</li><li dir="ltr">LiDAR</li><li dir="ltr">RealSense</li><li dir="ltr">Python</li></ul>
     </section>
 
     <section class="cs-sec" aria-labelledby="cs-result">
       <h2 id="cs-result">Result</h2>
-      <p>Field research at King Abdulaziz International Airport (interviews with security officers, a counter shift supervisor, and disability support staff) validated the need: assistance buckles at peak hours and many passengers are too shy to ask for it. Ranked Top 15 of 500+ teams nationwide at GACA's AVITHON 2025.</p>
-      <ul class="cs-stats">
-        <li><span class="cs-num">Top 15</span><span class="cs-lbl">of 500+ teams nationwide at AVITHON 2025</span></li>
-        <li><span class="cs-num">5</span><span class="cs-lbl">team members, with me as data scientist</span></li>
+      <p>Field research at King Abdulaziz International Airport (interviews with security officers, a counter shift supervisor, and disability support staff) validated the need: assistance buckles at peak hours and many passengers are too shy to ask for it. The project ranked in the Top 15 of 500+ teams nationwide at GACA's AVITHON 2025.</p>
+      <ul class="stats cs-stats">
+        <li><span class="stat-num"><bdi>Top 15</bdi></span><span class="stat-lbl">of 500+ teams nationwide at AVITHON 2025</span></li>
+        <li><span class="stat-num"><bdi>5</bdi></span><span class="stat-lbl">team members, with me as data scientist</span></li>
       </ul>
     </section>
 
-    <section class="cs-sec" aria-labelledby="cs-shots">
-      <h2 id="cs-shots">Architecture</h2>
-
-      <div class="cs-flow"><ol class="flow" aria-label="Tayseer architecture">
-            <li><span class="flow-role">Sense</span><span class="flow-node">LiDAR · RealSense · encoders</span></li>
-            <li><span class="flow-role">Edge AI</span><span class="flow-node">Jetson Nano · ROS</span></li>
-            <li><span class="flow-role">Navigate</span><span class="flow-node">Autonomous navigation</span></li>
-            <li><span class="flow-role">Assist</span><span class="flow-node">Travel assistant app</span></li>
-            <li><span class="flow-role">Secure</span><span class="flow-node">TLS 1.3 · AES-256 · MFA</span></li>
-          </ol></div>
+    <section class="cs-sec" aria-labelledby="cs-architecture">
+      <h2 id="cs-architecture">Architecture</h2>
+      <div class="cs-flow"><ol class="flow" aria-label="Tayseer design">
+          <li><span class="flow-role">Sense</span><span class="flow-node">LiDAR · RealSense · wheel encoders</span></li>
+          <li><span class="flow-role">Compute</span><span class="flow-node">Jetson Nano · ROS</span></li>
+          <li><span class="flow-role">Navigate</span><span class="flow-node">Autonomous navigation</span></li>
+          <li><span class="flow-role">Assist</span><span class="flow-node">Travel assistant app</span></li>
+        </ol></div>
     </section>
 
     <section class="cs-sec" aria-labelledby="cs-links">
       <h2 id="cs-links">Links</h2>
-      <div class="proj-links">
-        <span class="proj-priv">Private repo, demo on request</span>
-        <a href="/#contact" class="proj-link">Ask for a demo <span aria-hidden="true">→</span></a>
-      </div>
+      <p class="proj-links">
+        <span class="chip chip-quiet">Private repo, demo on request</span>
+        <a href="/#contact" class="link-in">Ask for a demo <span aria-hidden="true">→</span></a>
+      </p>
     </section>
 
     <section class="cs-more" aria-labelledby="cs-more">
       <h2 id="cs-more">More case studies</h2>
       <ul>
         <li><a href="/projects/micromobility/">MicroMobility Platform <span aria-hidden="true">→</span></a></li>
-        <li><a href="/projects/auj/">AUJ <span aria-hidden="true">→</span></a></li>
         <li><a href="/projects/sadeed/">Sadeed <span aria-hidden="true">→</span></a></li>
+        <li><a href="/projects/auj/">AUJ <span aria-hidden="true">→</span></a></li>
       </ul>
     </section>
   </article>
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-divider"></div>
-    <p class="footer-copy">Designed and built by <span>Malik AlNajjar</span> · 2026</p>
-    <p class="footer-built">Software Engineer · Jeddah, Saudi Arabia</p>
-    <a href="mailto:malik-naj@hotmail.com" class="footer-email">malik-naj@hotmail.com</a>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Designed and built by Malik AlNajjar · Software Engineer · Jeddah, Saudi Arabia</p>
+    <p class="footer-links"><a href="mailto:malik-naj@hotmail.com" dir="ltr">malik-naj@hotmail.com</a><a href="https://linkedin.com/in/malik-alnajjar" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/malikaalnajjar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
   </div>
 </footer>
-
-<button type="button" class="stbtn" id="stbtn" aria-label="Back to top">↑</button>
 
 <script src="/site.js" defer></script>
 </body>

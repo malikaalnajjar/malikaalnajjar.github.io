@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Plain-http visits stay on http unless something upgrades them. The script's sha256 is
-       allowed in _headers (Content-Security-Policy): change both together -->
-  <script>if(location.protocol==='http:'&&/(^|\.)malikalnajjar\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
+  <!-- This line's sha256 is allowed in _headers (Content-Security-Policy): change both together -->
+  <script>if(location.protocol==='http:'&&/(^|\.)malikalnajjar\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
   <title>منصة مايكروموبيليتي: دراسة حالة | مالك النجار</title>
-  <meta name="description" content="دراسة حالة: منصة الحجز وتسجيل الحضور ونقاط البيع التي بناها ويشغّلها مالك النجار لمايكروموبيليتي في جدة. 99% من أكثر من 13,000 حجز تتم عبر الإنترنت.">
+  <meta name="description" content="دراسة حالة: منصة الحجز وتسجيل الحضور ونقاط البيع التي بناها مالك النجار بمفرده ويشغّلها لمايكروموبيليتي في جدة. تجاوزت الحجوزات 13,000 حجز، 99% منها عبر الإنترنت.">
   <meta name="author" content="مالك النجار">
   <link rel="canonical" href="https://malikalnajjar.com/ar/projects/micromobility/">
   <link rel="alternate" hreflang="ar" href="https://malikalnajjar.com/ar/projects/micromobility/">
   <link rel="alternate" hreflang="en" href="https://malikalnajjar.com/projects/micromobility/">
   <link rel="alternate" hreflang="x-default" href="https://malikalnajjar.com/projects/micromobility/">
-  <meta name="theme-color" content="#030803" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#fafcfa" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f0c">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -27,125 +26,136 @@
   <meta property="og:locale" content="ar_SA">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="منصة مايكروموبيليتي: دراسة حالة | مالك النجار">
-  <meta property="og:description" content="دراسة حالة: منصة الحجز وتسجيل الحضور ونقاط البيع التي بناها ويشغّلها مالك النجار لمايكروموبيليتي في جدة. 99% من أكثر من 13,000 حجز تتم عبر الإنترنت.">
-  <meta property="og:image" content="https://malikalnajjar.com/og-banner.png">
+  <meta property="og:description" content="دراسة حالة: منصة الحجز وتسجيل الحضور ونقاط البيع التي بناها مالك النجار بمفرده ويشغّلها لمايكروموبيليتي في جدة. تجاوزت الحجوزات 13,000 حجز، 99% منها عبر الإنترنت.">
+  <meta property="og:image" content="https://malikalnajjar.com/og-banner-ar.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="مالك النجار، مهندس برمجيات في مايكروموبيليتي ومتدرب تعاوني في تقنية المعلومات لدى صلة، جدة">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="منصة مايكروموبيليتي: دراسة حالة | مالك النجار">
-  <meta name="twitter:description" content="دراسة حالة: منصة الحجز وتسجيل الحضور ونقاط البيع التي بناها ويشغّلها مالك النجار لمايكروموبيليتي في جدة. 99% من أكثر من 13,000 حجز تتم عبر الإنترنت.">
-  <meta name="twitter:image" content="https://malikalnajjar.com/og-banner.png">
+  <meta name="twitter:description" content="دراسة حالة: منصة الحجز وتسجيل الحضور ونقاط البيع التي بناها مالك النجار بمفرده ويشغّلها لمايكروموبيليتي في جدة. تجاوزت الحجوزات 13,000 حجز، 99% منها عبر الإنترنت.">
+  <meta name="twitter:image" content="https://malikalnajjar.com/og-banner-ar.png">
   <meta name="twitter:image:alt" content="مالك النجار، مهندس برمجيات في مايكروموبيليتي ومتدرب تعاوني في تقنية المعلومات لدى صلة، جدة">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"منصة مايكروموبيليتي: دراسة حالة","description":"دراسة حالة: منصة الحجز وتسجيل الحضور ونقاط البيع التي بناها مالك النجار بمفرده ويشغّلها لمايكروموبيليتي في جدة. تجاوزت الحجوزات 13,000 حجز، 99% منها عبر الإنترنت.","inLanguage":"ar","dateModified":"2026-12-21","url":"https://malikalnajjar.com/ar/projects/micromobility/","author":{"@type":"Person","@id":"https://malikalnajjar.com/#person","name":"مالك النجار","url":"https://malikalnajjar.com/ar/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
-<noscript><style>.fi{opacity:1!important;transform:none!important}</style></noscript>
-
-<div id="progress"></div>
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
 <canvas id="canvas-bg" aria-hidden="true"></canvas>
 
-<nav id="nav" aria-label="الرئيسية">
-  <a href="/ar/" class="logo" aria-label="MAN, مالك النجار">MAN</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="/ar/#about" data-sec="about">عني</a></li>
-    <li><a href="/ar/#experience" data-sec="experience">الخبرة</a></li>
-    <li><a href="/ar/#projects" data-sec="projects">المشاريع</a></li>
-    <li><a href="/ar/#skills" data-sec="skills">المهارات</a></li>
-    <li><a href="/ar/#certifications" data-sec="certifications">الشهادات</a></li>
-    <li><a href="/ar/#leadership" data-sec="leadership">القيادة</a></li>
-    <li><a href="/ar/#awards" data-sec="awards">الجوائز</a></li>
-    <li><a href="/ar/#contact" class="nav-cta" data-sec="contact">تواصل</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="/Malik-AlNajjar-CV.pdf" download class="nav-cv" id="navCv" aria-label="تحميل السيرة الذاتية"><svg aria-hidden="true" focusable="false" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/></svg><span>السيرة</span></a>
-    <a href="/projects/micromobility/" class="theme-btn lang-link" id="langLink" lang="en" hreflang="en" aria-label="Switch to English"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg><span>English</span></a>
-    <button type="button" class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح أو الداكن" aria-pressed="false"><span class="ic-sun"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span><span class="ic-moon"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></span></button>
-    <button type="button" class="hamburger" id="hbg" aria-label="فتح القائمة" data-open="فتح القائمة" data-close="إغلاق القائمة" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
-  </div>
-</nav>
+<header class="site-header" id="nav">
+  <nav class="nav-inner" aria-label="الرئيسية">
+    <a href="/ar/" class="logo">مالك النجار</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/ar/#work" data-sec="work">الأعمال</a></li>
+      <li><a href="/ar/#experience" data-sec="experience">الخبرة</a></li>
+      <li><a href="/ar/#about" data-sec="about">نبذة</a></li>
+      <li><a href="/ar/#contact" data-sec="contact">تواصل</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/Malik-AlNajjar-CV.pdf" download class="nav-btn nav-cv" id="navCv" aria-label="تحميل السيرة الذاتية"><svg aria-hidden="true" focusable="false" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/></svg><span>السيرة</span></a>
+      <a href="/projects/micromobility/" class="nav-btn lang-link" id="langLink" lang="en" hreflang="en" aria-label="Switch to English"><span>English</span></a>
+      <button type="button" class="nav-btn icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح أو الداكن" aria-pressed="false"><span class="ic-sun"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span><span class="ic-moon"><svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></span></button>
+      <button type="button" class="nav-btn icon-btn hamburger" id="hbg" aria-label="فتح القائمة" data-open="فتح القائمة" data-close="إغلاق القائمة" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
 
 <main id="main" class="cs-page">
   <article class="container cs-wrap">
-    <a class="cs-back" href="/ar/#projects"><span aria-hidden="true">→</span> كل المشاريع</a>
+    <a class="cs-back" href="/ar/#work"><span aria-hidden="true">→</span> كل الأعمال</a>
     <header class="cs-head">
-      <p class="sec-tag">دراسة حالة</p>
+      <p class="eyebrow">دراسة حالة</p>
       <h1 class="cs-h1">منصة مايكروموبيليتي</h1>
-      <p class="cs-type">منصة حجز وتسجيل حضور ونقاط بيع · تطبيق ويب تقدمي</p>
-      <div class="proj-chips"><span class="proj-award">يعمل في الإنتاج</span></div>
+      <p class="proj-type">منصة حجز وتسجيل حضور ونقاط بيع · تطبيق ويب تقدمي</p>
+      <p class="chips"><span class="chip chip-live">قيد التشغيل الفعلي</span></p>
+      <dl class="facts cs-summary">
+        <div><dt>الدور</dt><dd>مهندس برمجيات: التصميم والبناء والاختبار والنشر والتشغيل الميداني</dd></div>
+        <div><dt>الفريق</dt><dd>بنيتُها بمفردي</dd></div>
+        <div><dt>الفترة</dt><dd>يونيو 2026 إلى الآن</dd></div>
+        <div><dt>الحالة</dt><dd>تعمل على experiences.micromobility.sa</dd></div>
+      </dl>
     </header>
 
     <section class="cs-sec" aria-labelledby="cs-problem">
       <h2 id="cs-problem">المشكلة</h2>
-      <p>استبدال الطوابير الورقية في عملية تأجير حقيقية: الحجوزات والإقرارات وتسجيل الحضور والمدفوعات في ليالي الرحلات المزدحمة، عبر عدة هواتف للموظفين في الوقت نفسه، مع حماية صارمة لبيانات العملاء.</p>
+      <p>كان المطلوب الاستغناء عن الطوابير الورقية في عملية تأجير حقيقية: حجوزات وإقرارات وتسجيل حضور ومدفوعات في ليالي الرحلات المزدحمة، على عدة هواتف للموظفين في الوقت نفسه، مع حماية صارمة لبيانات العملاء.</p>
     </section>
 
-    <section class="cs-sec" aria-labelledby="cs-role">
-      <h2 id="cs-role">دوري</h2>
-      <p>مهندس برمجيات في مايكروموبيليتي منذ يونيو 2026. بنيتُ المنصة وأشغّلها، وأقود العمليات الميدانية في اليوم الرياضي المفتوح بحلبة كورنيش جدة مرتين أسبوعياً، مع 8 موظفين يخدمون أكثر من 500 عميل يومياً.</p>
-      <p>تطبيق ويب تقدمي واحد بلغة JavaScript للدرّاجين والموظفين على Supabase: قاعدة Postgres بأمان على مستوى الصفوف ودوال خاصة بالموظفين، وتحديثات لحظية بدلاً من الاستطلاع الدوري، وعامل خدمة للتثبيت والعمل دون اتصال. توقّع دوال Cloudflare Pages بطاقات Apple Wallet، ويمر كل تغيير بفحوص الجودة والأنواع والترجمة وباختبارات Playwright تحاكي قاعدة البيانات فلا تلمس بيانات الإنتاج أبداً.</p>
-      <p>وبنيتُ كذلك مسارات عضوية مجتمع الدراجات وحجز رحلة السبت والتسجيل في التبرع بالدم.</p>
+    <section class="cs-sec" aria-labelledby="cs-built">
+      <h2 id="cs-built">ما بنيتُه</h2>
+      <p>تطبيق ويب تقدمي واحد يخدم الطرفين. يختار الدرّاج الجلسة ويوقّع الإقرار ويحجز ثم يحصل على بطاقة Apple Wallet أو Google Wallet، بأي لغة من عشر لغات. ويدخل الموظفون إلى التطبيق نفسه ليديروا تسجيل الحضور ونقاط البيع والمخزون والاسترداد والتقارير من هواتفهم، ويظهر كل تغيير على جميع الهواتف لحظة حدوثه.</p>
+      <p>وبنيتُ كذلك مسارات عضوية مجتمع الدراجات وحجز رحلة السبت والتسجيل في التبرع بالدم. وأقود العمليات الميدانية في اليوم الرياضي المفتوح بحلبة كورنيش جدة مرتين أسبوعياً، مع 8 موظفين يخدمون أكثر من 500 عميل في اليوم، فأستخدم ما أبنيه إلى جانب من بُني لأجلهم.</p>
+      <ul class="tags"><li dir="ltr">Supabase</li><li dir="ltr">PostgreSQL</li><li dir="ltr">JavaScript</li><li dir="ltr">PWA</li><li dir="ltr">Cloudflare Pages</li><li dir="ltr">Playwright</li><li dir="ltr">GitHub Actions</li></ul>
     </section>
 
-    <section class="cs-sec" aria-labelledby="cs-stack">
-      <h2 id="cs-stack">التقنيات</h2>
-      <div class="proj-stack"><span class="stag">Supabase</span><span class="stag">PostgreSQL</span><span class="stag">JavaScript</span><span class="stag">PWA</span><span class="stag">Cloudflare Pages</span><span class="stag">Playwright</span><span class="stag">GitHub Actions</span></div>
+    <section class="cs-sec" aria-labelledby="cs-decisions">
+      <h2 id="cs-decisions">القرارات والمفاضلات</h2>
+      <dl class="decisions">
+        <div><dt>تطبيق واحد بلغة JavaScript دون إطار عمل</dt><dd>التطبيق مكتوب بلغة JavaScript مباشرة على Supabase، ويصغّره سكربت بناء كتبتُه بنفسي. شيفرة الموظفين مفصولة في ملف مستقل فلا يحمّلها الدرّاج، ويفشل البناء إذا تجاوزت صفحة الدرّاج 250 كيلوبايت بعد الضغط. والثمن: الأزرار تستدعي الدوال بأسمائها، فالخطأ الإملائي في الاسم لا يظهر إلا عند الضغط. لذلك صار البناء يفحص اسم كل دالة ويفشل قبل ذلك.</dd></div>
+        <div><dt>قاعدة البيانات هي التي تفرض الصلاحيات، لا التطبيق</dt><dd>كل جدول محمي بسياسات أمان على مستوى الصف. الدرّاج لا يقرأ الجداول مباشرة، بل يستدعي دوال في قاعدة البيانات تتحقق من رمز خاص به، وقائمة الانتظار العامة عرضٌ (view) خالٍ من البيانات الشخصية. أما سجلات العملاء فللموظفين فقط. والثمن: كل عملية كتابة جديدة من جهة الدرّاج تحتاج إلى دالة وترحيل خاصَّين بها.</dd></div>
+        <div><dt>الاختبارات لا تستطيع الوصول إلى بيانات التشغيل</dt><dd>تعمل اختبارات Playwright، وهي أكثر من 3,600 اختبار، على قاعدة بيانات محاكاة. وإعدادات الاختبار تمنع الوصول إلى عنوان قاعدة البيانات الحقيقية، فأي صفحة اختبار بلا محاكاة تفشل فوراً ولا تلمس بيانات العملاء أبداً.</dd></div>
+        <div><dt>النشر لا يتم إلا عبر CI</dt><dd>كل دفع إلى الفرع الرئيسي يشغّل فحوص الصياغة والأنواع والترجمة، وفحص تطابق البناء، ثم مجموعة الاختبارات كاملة. ولا يُرفع شيء إلى Cloudflare إلا إذا نجح كل ذلك.</dd></div>
+        <div><dt>الصفحات المفتوحة تعلم بالنشر الجديد</dt><dd>تبقى هواتف الموظفين على التطبيق ساعات طويلة. يعرض عامل الخدمة النسخة المحفوظة أولاً لسرعة الفتح، ويتحقق من وجود نسخة جديدة كل ساعة، ثم يُظهر شريط تحديث حين تجهز.</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="cs-wrong">
+      <h2 id="cs-wrong">ما الذي تعطّل، وكيف عولج</h2>
+      <p>في سبتمبر 2026 تعذّر على الموظفين إضافة الدرّاجين ثلاثة أيام. كنتُ قد أعدتُ إنشاء دالة في قاعدة البيانات من نصها المخزّن، فسقطت دون تنبيه الخاصيةُ التي تجعلها تعمل بصلاحيات أعلى. أعدتُ الخاصية، ثم كتبتُ فحصاً يعمل بعد كل ترحيل يمسّ دالة، ويطبع سطراً لكل دالة تغيّرت خصائصها.</p>
     </section>
 
     <section class="cs-sec" aria-labelledby="cs-result">
       <h2 id="cs-result">النتيجة</h2>
-      <p>حلّت المنصة محل الطوابير الورقية، وصار كل حجز تقريباً يتم عبر الإنترنت. يحجز الدرّاجون بعشر لغات مع بطاقات Apple Wallet وGoogle Wallet، وكل دراجة وخزانة مرتبطة بعميلها عبر نظام رموز QR وأرقام.</p>
-      <ul class="cs-stats">
-        <li><span class="cs-num">99%</span><span class="cs-lbl">من أكثر من 13,000 حجز تتم عبر الإنترنت</span></li>
-        <li><span class="cs-num">نحو 5 أضعاف</span><span class="cs-lbl">الحجوزات الشهرية من يوليو إلى نوفمبر</span></li>
-        <li><span class="cs-num">94%</span><span class="cs-lbl">من أكثر من 2,500 تقييم هي 9 أو 10 من 10</span></li>
-        <li><span class="cs-num">46%</span><span class="cs-lbl">من 2,800 درّاج عادوا لرحلة أخرى</span></li>
-        <li><span class="cs-num">230+</span><span class="cs-lbl">جدول PostgreSQL، جميعها بأمان على مستوى الصفوف</span></li>
-        <li><span class="cs-num">3,600+</span><span class="cs-lbl">اختبار Playwright آلي قبل كل نشر</span></li>
-        <li><span class="cs-num">1,000+</span><span class="cs-lbl">طلب عضوية في المجتمع</span></li>
-        <li><span class="cs-num">3,200+</span><span class="cs-lbl">تسجيل حضور في 82 رحلة وفعالية مجتمعية</span></li>
+      <p>حلّت المنصة محل الطوابير الورقية، وصارت الحجوزات كلها تقريباً تتم عبر الإنترنت. وكل دراجة وخزانة مرتبطة بعميلها بنظام رموز QR وأرقام يشمل أكثر من 150 دراجة.</p>
+      <ul class="stats cs-stats">
+        <li><span class="stat-num"><bdi>99%</bdi></span><span class="stat-lbl">من أكثر من 13,000 حجز تتم عبر الإنترنت</span></li>
+        <li><span class="stat-num"><bdi>نحو 5 أضعاف</bdi></span><span class="stat-lbl">الحجوزات الشهرية بين يوليو ونوفمبر</span></li>
+        <li><span class="stat-num"><bdi>94%</bdi></span><span class="stat-lbl">من أكثر من 2,500 تقييم منحت 9 أو 10 من 10</span></li>
+        <li><span class="stat-num"><bdi>46%</bdi></span><span class="stat-lbl">من 2,800 درّاج عادوا لرحلة أخرى</span></li>
+        <li><span class="stat-num"><bdi>230+</bdi></span><span class="stat-lbl">جدول PostgreSQL، جميعها بأمان على مستوى الصف</span></li>
+        <li><span class="stat-num"><bdi>3,600+</bdi></span><span class="stat-lbl">اختبار Playwright آلي قبل كل نشر</span></li>
+        <li><span class="stat-num"><bdi>1,000+</bdi></span><span class="stat-lbl">طلب عضوية في المجتمع</span></li>
+        <li><span class="stat-num"><bdi>3,200+</bdi></span><span class="stat-lbl">تسجيل حضور في 82 رحلة وفعالية مجتمعية</span></li>
       </ul>
-      <p class="cs-note">الأرقام حتى 18 ديسمبر 2026.</p>
+      <p class="note">الأرقام حتى 18 ديسمبر 2026.</p>
     </section>
 
     <section class="cs-sec" aria-labelledby="cs-shots">
-      <h2 id="cs-shots">لقطات الشاشة</h2>
-      <figure class="cs-fig narrow"><img src="/mm-app.webp" width="600" height="800" loading="lazy" decoding="async" alt="تطبيق حجز مايكروموبيليتي على الهاتف: اختيار الفعالية، وفيه اليوم الرياضي المفتوح في حلبة كورنيش جدة"><figcaption>اختيار الفعالية في تطبيق الحجز</figcaption></figure>
-
+      <h2 id="cs-shots">لقطات من النظام</h2>
+      <div class="cs-figs">
+      <figure class="cs-fig narrow"><img src="/mm-app.webp" width="600" height="800" loading="lazy" decoding="async" alt="تطبيق حجز مايكروموبيليتي على الهاتف: اختيار الفعالية، وفيه اليوم الرياضي المفتوح في حلبة كورنيش جدة"><figcaption>اختيار الفعالية</figcaption></figure>
+      <figure class="cs-fig narrow"><img src="/assets/work/mm-signin-en.webp" width="585" height="996" loading="lazy" decoding="async" alt="شاشة تسجيل الدخول في تطبيق مايكروموبيليتي بالإنجليزية"><figcaption>تسجيل الدخول بالإنجليزية</figcaption></figure>
+      <figure class="cs-fig narrow"><img src="/assets/work/mm-signin-ar.webp" width="585" height="996" loading="lazy" decoding="async" alt="شاشة تسجيل الدخول في تطبيق مايكروموبيليتي بالعربية، من اليمين إلى اليسار"><figcaption>الشاشة نفسها بالعربية</figcaption></figure>
+      </div>
     </section>
 
     <section class="cs-sec" aria-labelledby="cs-links">
       <h2 id="cs-links">الروابط</h2>
-      <div class="proj-links">
-        <a href="https://experiences.micromobility.sa/" target="_blank" rel="noopener noreferrer" class="proj-link"><svg class="pl-ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg> معاينة مباشرة <span aria-hidden="true">↗</span></a>
-      </div>
+      <p class="proj-links">
+        <a href="https://experiences.micromobility.sa/" target="_blank" rel="noopener noreferrer" class="link-out">زيارة المنصة <svg class="ext-ic" width="14" height="14" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </p>
     </section>
 
     <section class="cs-more" aria-labelledby="cs-more">
       <h2 id="cs-more">دراسات حالة أخرى</h2>
       <ul>
-        <li><a href="/ar/projects/auj/">أوج <span aria-hidden="true">←</span></a></li>
         <li><a href="/ar/projects/sadeed/">سديد <span aria-hidden="true">←</span></a></li>
+        <li><a href="/ar/projects/auj/">أوج <span aria-hidden="true">←</span></a></li>
         <li><a href="/ar/projects/tayseer/">تيسير <span aria-hidden="true">←</span></a></li>
       </ul>
     </section>
   </article>
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-divider"></div>
-    <p class="footer-copy">صمّمه وبناه <span>مالك النجار</span> · 2026</p>
-    <p class="footer-built">مهندس برمجيات · جدة، السعودية</p>
-    <a href="mailto:malik-naj@hotmail.com" class="footer-email">malik-naj@hotmail.com</a>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>صمّمه وبناه مالك النجار · مهندس برمجيات · جدة، السعودية</p>
+    <p class="footer-links"><a href="mailto:malik-naj@hotmail.com" dir="ltr">malik-naj@hotmail.com</a><a href="https://linkedin.com/in/malik-alnajjar" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/malikaalnajjar" target="_blank" rel="noopener noreferrer">GitHub</a></p>
   </div>
 </footer>
-
-<button type="button" class="stbtn" id="stbtn" aria-label="العودة للأعلى">↑</button>
 
 <script src="/site.js" defer></script>
 </body>
