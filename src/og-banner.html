@@ -2,59 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OG Banner Template (1200x630)</title>
-  <!-- Design template for the social share image (og-banner.png). Not deployed.
-       To regenerate after a change: npm run build, then node scripts/make-images.mjs -->
+  <title>Share image template (1200x630)</title>
+  <!-- Template for the share images (og-banner.png, og-banner-ar.png). Not deployed.
+       To regenerate after a change: npm run serve, then node scripts/make-images.mjs.
+       scripts/make-images.mjs fills the text from src/content.mjs, once per language. -->
   <link rel="stylesheet" href="/styles.css">
   <style>
-    :root{--bg:#030803;--cyan:#00e676;--purple:#00c853;--pink:#69f0ae;--text:#edf5ed;--muted:#8fb48f;--border:rgba(0,230,118,.13)}
-    *{margin:0;padding:0;box-sizing:border-box}
-    body.og{background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Manrope',sans-serif}
-    .banner{width:1200px;height:630px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 90px;flex-shrink:0}
-    .banner::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,230,118,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,.03) 1px,transparent 1px);background-size:55px 55px}
-    .orb{position:absolute;border-radius:50%;filter:blur(110px)}
-    .orb1{width:500px;height:500px;background:var(--cyan);opacity:.13;top:-220px;right:-160px}
-    .orb2{width:400px;height:400px;background:var(--purple);opacity:.1;bottom:-200px;left:-140px}
-    .inner{position:relative;z-index:1}
-    .eyebrow{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:22px;margin-bottom:18px}
-    .name{font-size:88px;font-weight:900;color:var(--text);line-height:1.05;letter-spacing:-.03em;margin-bottom:14px}
-    .name span{background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .role{font-size:34px;font-weight:700;color:var(--muted);margin-bottom:38px}
-    .role b{color:var(--cyan);font-weight:700}
-    .badges{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
-    .badge{font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700;padding:9px 22px;border-radius:50px;background:rgba(0,230,118,.08);border:1.5px solid rgba(0,230,118,.32);color:var(--cyan)}
-    .badge.alt{background:rgba(0,191,165,.08);border-color:rgba(0,191,165,.32);color:#1de9b6}
-    .foot{display:flex;align-items:center;gap:22px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:18.5px;color:var(--muted)}
-    .foot .dot{width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px rgba(0,230,118,.8)}
-    .foot .url{color:var(--text);font-weight:700}
-    .corner{position:absolute;font-family:'JetBrains Mono',monospace;font-size:16px;color:rgba(0,230,118,.3);letter-spacing:1px}
-    .corner.tl{top:34px;left:40px}
-    .corner.br{bottom:34px;right:40px}
+    body{background:#111;margin:0}
+    .banner{width:1200px;height:630px;background:#0b0f0c;color:#e7eee9;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:0 84px;border-inline-start:14px solid #3ddc84;font-family:'Manrope',sans-serif}
+    [dir="rtl"] .banner{font-family:'Cairo','Manrope',sans-serif}
+    .eyebrow{color:#3ddc84;font-size:26px;font-weight:700}
+    .name{font-size:76px;font-weight:800;line-height:1.1}
+    .lead{font-size:38px;font-weight:700;line-height:1.3;max-width:940px}
+    [dir="rtl"] .lead{line-height:1.55}
+    .lead strong{color:#3ddc84;font-weight:inherit}
+    .foot{color:#a3b3a8;font-size:24px;font-weight:600}
   </style>
 </head>
-<body class="og">
+<body>
   <div class="banner">
-    <div class="orb orb1"></div>
-    <div class="orb orb2"></div>
-    <div class="corner tl">Portfolio</div>
-    <div class="corner br">MAN</div>
-    <div class="inner">
-      <div class="eyebrow">Hi, I'm</div>
-      <div class="name">Malik <span>AlNajjar</span></div>
-      <div class="role"><b>Software Engineer</b> · Full-Stack &amp; Data</div>
-      <div class="badges">
-        <span class="badge">PostgreSQL · Supabase</span>
-        <span class="badge">Cloudflare</span>
-        <span class="badge alt">AWS DEA-C01 · SAA-C03</span>
-        <span class="badge alt">GPA 4.97/5.0</span>
-      </div>
-      <div class="foot">
-        <span class="dot"></span>
-        <span>Software Engineer at MicroMobility · IT Co-op Trainee at Sela</span>
-        <span class="url">malikalnajjar.com</span>
-      </div>
-    </div>
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="name" id="name"></div>
+    <div class="lead" id="lead"></div>
+    <div class="foot" id="foot"></div>
   </div>
 </body>
 </html>

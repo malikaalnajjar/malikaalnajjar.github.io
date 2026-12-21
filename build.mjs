@@ -7,7 +7,8 @@ import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as content from './src/content.mjs';
-import { homePage, studyPage, notFoundPage, paths } from './src/render.mjs';
+import { createHash } from 'node:crypto';
+import { homePage, studyPage, notFoundPage, paths, HEAD_LINE } from './src/render.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -39,7 +40,7 @@ for (const lang of ['en', 'ar']) {
     write(`${paths.study(lang, p.slug)}index.html`, studyPage(ctx, p));
     urls.push({ path: paths.study(lang, p.slug), other: paths.study(lang === 'ar' ? 'en' : 'ar', p.slug), lang, priority: '0.7' });
   }
-  if (lang === 'en') write('404.html', notFoundPage(ctx));
+  write(paths.notFound(lang).slice(1), notFoundPage(ctx));
 }
 
 const origin = content.site.origin;
@@ -58,4 +59,11 @@ ${urls.map((u) => `  <url>
 write('styles.css', readFileSync(join(root, 'src/fonts.css'), 'utf8') + readFileSync(join(root, 'src/styles.css'), 'utf8'));
 write('site.js', readFileSync(join(root, 'src/site.js'), 'utf8'));
 
-console.log(`Built ${urls.length} pages + 404, sitemap.xml, styles.css, site.js`);
+// The inline line in each page's <head> must be allowed by its hash in _headers.
+const hash = `'sha256-${createHash('sha256').update(HEAD_LINE).digest('base64')}'`;
+if (!readFileSync(join(root, '_headers'), 'utf8').includes(hash)) {
+  console.error(`_headers does not allow the head line. Its script-src needs ${hash}`);
+  process.exit(1);
+}
+
+console.log(`Built ${urls.length} pages + two 404 pages, sitemap.xml, styles.css, site.js`);

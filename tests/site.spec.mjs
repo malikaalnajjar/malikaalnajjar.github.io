@@ -1,52 +1,73 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const SECTIONS = ['hero', 'about', 'experience', 'projects', 'skills', 'certifications', 'leadership', 'awards', 'contact'];
-const STUDIES = ['micromobility', 'auj', 'sadeed', 'tayseer'];
+const SECTIONS = ['hero', 'work', 'experience', 'about', 'contact'];
+const NAV = ['work', 'experience', 'about', 'contact'];
+const STUDIES = ['micromobility', 'sadeed', 'auj', 'tayseer'];
 const PAGES = ['/', '/ar/', ...STUDIES.flatMap((s) => [`/projects/${s}/`, `/ar/projects/${s}/`])];
-
-// the scroll-in animation hides cards until they are on screen: show them all at once
-const reveal = (page) => page.evaluate(() => document.querySelectorAll('.fi').forEach((el) => el.classList.add('show')));
 
 test.describe('home page', () => {
   for (const [lang, path] of [['en', '/'], ['ar', '/ar/']]) {
     test(`every section renders (${lang})`, async ({ page }) => {
       await page.goto(path);
-      await reveal(page);
       for (const id of SECTIONS) {
         const sec = page.locator(`main > section#${id}`);
         await expect(sec, id).toHaveCount(1);
         await sec.scrollIntoViewIfNeeded();
         await expect(sec.locator('h1, h2').first(), `${id} heading`).toBeVisible();
       }
-      await expect(page.locator('#experience .exp-card')).toHaveCount(2);
-      await expect(page.locator('#leadership .exp-card')).toHaveCount(3);
-      await expect(page.locator('#projects .proj-card')).toHaveCount(6);
-      await expect(page.locator('#certifications .cert-card')).toHaveCount(12);
-      await expect(page.locator('#awards .aw-card')).toHaveCount(3);
+      await expect(page.locator('#jobs .role')).toHaveCount(2);
+      await expect(page.locator('.roles-compact .role')).toHaveCount(3);
+      await expect(page.locator('#work .feature')).toHaveCount(1);
+      await expect(page.locator('#work .proj-card')).toHaveCount(5);
+      await expect(page.locator('#about .cert')).toHaveCount(12);
+      await expect(page.locator('#about .awards li')).toHaveCount(3);
+      // nothing waits for a scroll to appear
+      const hidden = await page.locator('main *').evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity === '0').length);
+      expect(hidden).toBe(0);
     });
   }
 
-  test('experience holds the two jobs, leadership holds the volunteering', async ({ page }) => {
+  test('the first screen leads with the shipped platform', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#experience .exp-org')).toContainText(['MicroMobility', 'Sela']);
-    await expect(page.locator('#experience .exp-title')).toHaveText(['Software Engineer', 'IT Co-op Trainee']);
-    await expect(page.locator('#experience .exp-card').first().locator('li')).toHaveCount(7);
-    await expect(page.locator('#experience .exp-card').nth(1).locator('li')).toHaveCount(4);
-    await expect(page.locator('#leadership .exp-org')).toContainText(['AFC', 'Google Developer Groups', 'ACM']);
-    await expect(page.locator('#leadership .vol-name')).toHaveText(['Falling Walls Foundation', 'APCG 2026']);
-    await expect(page.locator('#experience')).not.toContainText('AFC');
+    await expect(page.locator('.hero-lead')).toContainText('13,000+ bookings, 99% of them made online');
+    await expect(page.locator('.hero-desc')).toContainText('Aug 2026');
+    await expect(page.locator('.hero-stats li')).toHaveCount(4);
+    await expect(page.locator('#heroCase')).toHaveAttribute('href', '/projects/micromobility/');
+    await expect(page.locator('.hero-lead')).toBeInViewport();
   });
 
-  test('nav links scroll to the right section', async ({ page, isMobile }) => {
+  test('experience holds the two jobs, then leadership and volunteering', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#jobs .role-org')).toContainText(['MicroMobility', 'Sela']);
+    await expect(page.locator('#jobs .role-title')).toHaveText(['Software Engineer', 'IT Co-op Trainee']);
+    await expect(page.locator('#jobs .role').first().locator('.bullets li')).toHaveCount(7);
+    await expect(page.locator('#jobs .role').nth(1).locator('.bullets li')).toHaveCount(4);
+    await expect(page.locator('.roles-compact .role-org')).toContainText(['Google Developer Groups', 'ACM', 'AFC']);
+    await expect(page.locator('.vol-name')).toHaveText(['Falling Walls Foundation', 'APCG 2026']);
+    await expect(page.locator('#jobs')).not.toContainText('AFC');
+  });
+
+  test('the four nav links scroll to their sections', async ({ page, isMobile }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    for (const id of SECTIONS.slice(1)) {
+    await expect(page.locator('#navLinks a')).toHaveCount(4);
+    for (const id of NAV) {
       if (isMobile) await page.locator('#hbg').click();
       await page.locator(`#navLinks a[data-sec="${id}"]`).click();
       await expect.poll(async () => Math.abs(await page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top)), { message: `#${id} at the top` }).toBeLessThan(140);
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
     }
+  });
+
+  test('the phone menu keeps the language, CV and theme buttons in reach', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'phone layout');
+    await page.goto('/');
+    await page.locator('#hbg').click();
+    await expect(page.locator('#navLinks a').first()).toBeVisible();
+    for (const sel of ['#langLink', '#navCv', '#themeBtn']) await expect(page.locator(sel)).toBeVisible();
+    const h = await page.locator('#navLinks a').first().evaluate((el) => el.getBoundingClientRect().height);
+    expect(h).toBeGreaterThanOrEqual(44);
   });
 
   test('CV buttons in the header and hero return the PDF', async ({ page, request }) => {
@@ -72,16 +93,47 @@ test.describe('home page', () => {
     }
     await expect(page.locator('#project-micromobility-sa')).toContainText('Next.js');
     await expect(page.locator('#project-micromobility-sa')).toContainText('16 languages');
-    await expect(page.locator('.proj-priv')).toHaveText(Array(3).fill('Private repo, demo on request'));
+    await expect(page.locator('#work .chip-quiet')).toHaveText(Array(3).fill('Private repo, demo on request'));
   });
 
-  test('certificate labels name each issuer once', async ({ page }) => {
+  test('certificates are written in full, each with its issuer and a verify link', async ({ page }) => {
     await page.goto('/');
-    const aws = page.locator('#certifications .cert-card').first();
-    expect((await aws.innerText()).match(/AWS/g) || []).toHaveLength(0);
-    await expect(aws).toContainText('Amazon Web Services');
-    await expect(page.locator('#certifications')).toContainText('McKinsey Forward Program');
-    await expect(page.locator('#certifications')).not.toContainText(/McKin\s+sey/);
+    const certs = page.locator('#certifications ~ .cert-groups');
+    await expect(certs).toContainText('Certified Data Management Professional');
+    await expect(certs).toContainText('Certified Associate in Project Management');
+    await expect(certs).toContainText('McKinsey Forward Program');
+    await expect(certs).not.toContainText(/Prof\.|Cert\.|Mgmt/);
+    await expect(certs.locator('.cert-verify')).toHaveCount(11);
+  });
+
+  test('the contact section shows the email as text and a privacy note', async ({ page }) => {
+    await page.goto('/#contact');
+    await expect(page.locator('#contactEmail')).toHaveText('malik-naj@hotmail.com');
+    await expect(page.locator('#privacy')).toContainText('Formspree');
+  });
+});
+
+test.describe('case studies', () => {
+  test('the MicroMobility study has decisions, a failure and its fix, screens and results', async ({ page }) => {
+    await page.goto('/projects/micromobility/');
+    for (const id of ['cs-problem', 'cs-built', 'cs-decisions', 'cs-wrong', 'cs-result', 'cs-shots', 'cs-links']) await expect(page.locator(`#${id}`)).toBeVisible();
+    await expect(page.locator('.decisions > div')).toHaveCount(5);
+    await expect(page.locator('.cs-summary')).toContainText('Built alone');
+    await expect(page.locator('.cs-fig')).toHaveCount(3);
+  });
+
+  test('screens and architecture each sit under their own heading', async ({ page }) => {
+    await page.goto('/projects/auj/');
+    await expect(page.locator('section[aria-labelledby="cs-shots"] .cs-fig')).toHaveCount(1);
+    await expect(page.locator('section[aria-labelledby="cs-shots"] .flow')).toHaveCount(0);
+    await expect(page.locator('section[aria-labelledby="cs-architecture"] .flow')).toHaveCount(1);
+  });
+
+  test('a figure keeps its plus sign on the right in Arabic', async ({ page }) => {
+    await page.goto('/ar/projects/micromobility/');
+    const n = page.locator('.cs-stats .stat-num bdi').filter({ hasText: '3,600+' });
+    await expect(n).toHaveCount(1);
+    expect(await n.evaluate((el) => getComputedStyle(el).direction)).toBe('ltr');
   });
 });
 
@@ -152,7 +204,7 @@ test.describe('Arabic', () => {
     expect(await page.locator('body').evaluate((el) => getComputedStyle(el).fontFamily)).toContain('Cairo');
     // the text column sits on the right of the photo on wide screens, and nothing overflows sideways
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-    const first = await page.locator('.exp-bullets li').first().evaluate((el) => getComputedStyle(el).textAlign);
+    const first = await page.locator('.bullets li').first().evaluate((el) => getComputedStyle(el).textAlign);
     expect(['right', 'start']).toContain(first);
   });
 
@@ -175,17 +227,17 @@ test.describe('Arabic', () => {
 });
 
 test.describe('theme', () => {
-  test('follows the system setting, and the toggle overrides it', async ({ page }) => {
+  test('dark by default, and the toggle switches to light and is remembered', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('/');
-    await expect(page.locator('body')).toHaveClass(/light/);
-    await page.emulateMedia({ colorScheme: 'dark' });
-    await expect(page.locator('body')).not.toHaveClass(/light/);
+    await expect(page.locator('html')).not.toHaveClass(/light/);
     await page.locator('#themeBtn').click();
-    await expect(page.locator('body')).toHaveClass(/light/);
+    await expect(page.locator('html')).toHaveClass(/light/);
     await expect(page.locator('#themeBtn')).toHaveAttribute('aria-pressed', 'true');
     await page.reload();
-    await expect(page.locator('body')).toHaveClass(/light/);
+    await expect(page.locator('html')).toHaveClass(/light/);
+    await page.locator('#themeBtn').click();
+    await expect(page.locator('html')).not.toHaveClass(/light/);
   });
 });
 
@@ -203,7 +255,7 @@ test.describe('every page', () => {
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://malikalnajjar.com${path}`);
       await expect(page.locator(`link[rel="alternate"][hreflang="${ar ? 'en' : 'ar'}"]`)).toHaveAttribute('href', `https://malikalnajjar.com${other}`);
       await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', `https://malikalnajjar.com${ar ? other : path}`);
-      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://malikalnajjar.com/og-banner.png');
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `https://malikalnajjar.com/og-banner${ar ? '-ar' : ''}.png`);
       await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
       expect((await page.locator('meta[name="description"]').getAttribute('content')).length).toBeGreaterThan(60);
       for (const img of await page.locator('img').all()) expect(await img.getAttribute('alt'), 'img alt').not.toBeNull();
@@ -220,24 +272,30 @@ test.describe('every page', () => {
 
     for (const scheme of ['dark', 'light']) {
       test(`${path} passes axe (WCAG 2 A and AA, ${scheme})`, async ({ page }) => {
-        await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.addInitScript((t) => { try { localStorage.setItem('theme', t); } catch (e) {} }, scheme);
         await page.goto(path);
-        await reveal(page);
+        if (scheme === 'light') await expect(page.locator('html')).toHaveClass(/light/);
         const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
         expect(results.violations.map((v) => `${v.id}: ${v.nodes.length} x ${v.nodes[0].html.slice(0, 140)}`)).toEqual([]);
       });
     }
   }
 
-  test('the home page carries the Person schema', async ({ page }) => {
+  test('the home page carries the profile page schema', async ({ page }) => {
     await page.goto('/');
     const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-    expect(ld['@type']).toBe('Person');
-    expect(ld.name).toBe('Malik AlNajjar');
-    expect(ld.jobTitle).toBe('Software Engineer');
-    expect(ld.alumniOf.name).toBe('University of Business and Technology');
-    expect(ld.sameAs).toEqual(['https://linkedin.com/in/malik-alnajjar', 'https://github.com/malikaalnajjar']);
-    expect(ld.url).toBe('https://malikalnajjar.com/');
+    expect(ld['@type']).toBe('ProfilePage');
+    const me = ld.mainEntity;
+    expect(me['@type']).toBe('Person');
+    expect(me['@id']).toBe('https://malikalnajjar.com/#person');
+    expect(me.name).toBe('Malik AlNajjar');
+    expect(me.jobTitle).toBe('Software Engineer');
+    expect(me.alumniOf.name).toBe('University of Business and Technology');
+    expect(me.sameAs).toEqual(['https://linkedin.com/in/malik-alnajjar', 'https://github.com/malikaalnajjar']);
+    await page.goto('/ar/');
+    const ar = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    expect(ar.mainEntity['@id']).toBe('https://malikalnajjar.com/#person');
   });
 
   test('sitemap, robots, manifest and icons are served', async ({ request }) => {
@@ -246,13 +304,18 @@ test.describe('every page', () => {
     expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://malikalnajjar.com/sitemap.xml');
     const manifest = await (await request.get('/site.webmanifest')).json();
     for (const icon of manifest.icons) expect((await request.get(icon.src)).status()).toBe(200);
-    for (const f of ['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/og-banner.png']) expect((await request.get(f)).status(), f).toBe(200);
+    for (const f of ['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/og-banner.png', '/og-banner-ar.png']) expect((await request.get(f)).status(), f).toBe(200);
   });
 
-  test('an unknown address shows the 404 page', async ({ page }) => {
+  test('an unknown address shows the 404 page in its language', async ({ page }) => {
     const res = await page.goto('/no-such-page');
     expect(res.status()).toBe(404);
     await expect(page.locator('h1')).toHaveText("This page doesn't exist");
+    const ar = await page.goto('/ar/no-such-page');
+    expect(ar.status()).toBe(404);
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('h1')).toHaveText('هذه الصفحة غير موجودة');
+    await expect(page.locator('main a.btn')).toHaveAttribute('href', '/ar/');
   });
 
   test('the keyboard reaches the skip link first and focus is visible', async ({ page, isMobile }) => {

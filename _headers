@@ -14,19 +14,19 @@
 # injects its beacon into pages served to browsers: static.cloudflareinsights.com serves it
 # and cloudflareinsights.com receives its reports.
 /
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-M+o6Cze2irdasnqaGq8MNAp7kWsscj4U2xoL8VOCLGs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-zw3tImCXZ0Xea3CtGAajE4hXw4ChBDHTkOaFHL5jPjk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'
 
 /404
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-M+o6Cze2irdasnqaGq8MNAp7kWsscj4U2xoL8VOCLGs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-zw3tImCXZ0Xea3CtGAajE4hXw4ChBDHTkOaFHL5jPjk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'
 
 /ar
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-M+o6Cze2irdasnqaGq8MNAp7kWsscj4U2xoL8VOCLGs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-zw3tImCXZ0Xea3CtGAajE4hXw4ChBDHTkOaFHL5jPjk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'
 
 /ar/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-M+o6Cze2irdasnqaGq8MNAp7kWsscj4U2xoL8VOCLGs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-zw3tImCXZ0Xea3CtGAajE4hXw4ChBDHTkOaFHL5jPjk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'
 
 /projects/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-M+o6Cze2irdasnqaGq8MNAp7kWsscj4U2xoL8VOCLGs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-zw3tImCXZ0Xea3CtGAajE4hXw4ChBDHTkOaFHL5jPjk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable

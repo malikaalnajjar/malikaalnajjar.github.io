@@ -6,7 +6,7 @@ Personal portfolio of Malik AlNajjar. A static site in English (`/`) and Arabic 
 
 The pages are generated from `src/` into the repo root, and the generated files are committed. Cloudflare serves the repo root on every push to `main` (see `wrangler.jsonc`), so there is no build step on Cloudflare.
 
-Never hand-edit the generated files: `index.html`, `ar/`, `projects/`, `404.html`, `styles.css`, `site.js`, `sitemap.xml`.
+Never hand-edit the generated files: `index.html`, `ar/`, `projects/`, `404.html` (and `ar/404.html`), `styles.css`, `site.js`, `sitemap.xml`.
 
 | To change | Edit |
 |---|---|
@@ -14,7 +14,7 @@ Never hand-edit the generated files: `index.html`, `ar/`, `projects/`, `404.html
 | Page structure | `src/render.mjs` |
 | Styles | `src/styles.css` |
 | Behaviour (theme, menu, form) | `src/site.js` |
-| Share image | `src/og-banner.html`, then `node scripts/make-images.mjs` |
+| Share images (one per language) | `src/og-banner.html` and `og` in `src/content.mjs`, then `npm run serve` and `node scripts/make-images.mjs` |
 
 Then:
 
