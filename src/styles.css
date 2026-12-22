@@ -125,7 +125,7 @@ html[dir="rtl"] .hero-lead{line-height:1.55;max-width:26ch}
 @media (max-width:760px){
   .hero-grid{grid-template-columns:1fr}
   .hero-photo{order:-1}
-  .hero-photo img{width:160px}
+  .hero-photo img{width:min(72vw,300px)}
   .hero-lead{max-width:none}
 }
 
