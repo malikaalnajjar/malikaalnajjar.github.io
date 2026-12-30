@@ -156,6 +156,7 @@ html[dir="rtl"] .hero-lead{line-height:1.55;max-width:26ch}
 .role-date{color:var(--muted);font-weight:600;font-size:.94rem;padding-top:.15rem}
 .role-title{font-size:var(--step-1)}
 .role-org{color:var(--accent);font-weight:600;margin-bottom:.75rem}
+.role-intro{color:var(--muted);max-width:72ch;margin-bottom:.75rem}
 .bullets{display:grid;gap:.55rem;margin-bottom:1rem;max-width:72ch}
 .bullets li{position:relative;padding-inline-start:1.1rem}
 .bullets li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--accent)}

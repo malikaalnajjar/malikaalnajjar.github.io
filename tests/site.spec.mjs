@@ -28,10 +28,10 @@ test.describe('home page', () => {
     });
   }
 
-  test('the first screen leads with the shipped platform', async ({ page }) => {
+  test('the first screen leads with the CV summary, then the platform figures', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.hero-lead')).toContainText('13,000+ bookings, 99% of them made online');
-    await expect(page.locator('.hero-desc')).toContainText('Aug 2026');
+    await expect(page.locator('.hero-lead')).toContainText('Enthusiastic Software Engineer with practical experience');
+    await expect(page.locator('.hero-desc')).toContainText('First Class Honours graduate');
     await expect(page.locator('.hero-stats li')).toHaveCount(4);
     await expect(page.locator('#heroCase')).toHaveAttribute('href', '/projects/micromobility/');
     await expect(page.locator('.hero-lead')).toBeInViewport();
@@ -39,10 +39,10 @@ test.describe('home page', () => {
 
   test('experience holds the two jobs, then leadership and volunteering', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#jobs .role-org')).toContainText(['MicroMobility', 'Sela']);
-    await expect(page.locator('#jobs .role-title')).toHaveText(['Software Engineer', 'IT Co-op Trainee']);
-    await expect(page.locator('#jobs .role').first().locator('.bullets li')).toHaveCount(7);
-    await expect(page.locator('#jobs .role').nth(1).locator('.bullets li')).toHaveCount(4);
+    await expect(page.locator('#jobs .role-org')).toContainText(['Sela', 'MicroMobility']);
+    await expect(page.locator('#jobs .role-title')).toHaveText(['IT Co-op Trainee', 'Software Engineer']);
+    await expect(page.locator('#jobs .role').first().locator('.bullets li')).toHaveCount(4);
+    await expect(page.locator('#jobs .role').nth(1).locator('.bullets li')).toHaveCount(5);
     await expect(page.locator('.roles-compact .role-org')).toContainText(['Google Developer Groups', 'ACM', 'AFC']);
     await expect(page.locator('.vol-name')).toHaveText(['Falling Walls Foundation', 'APCG 2026']);
     await expect(page.locator('#jobs')).not.toContainText('AFC');

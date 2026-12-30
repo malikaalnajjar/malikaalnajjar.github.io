@@ -132,7 +132,7 @@ function roleItem(ctx, r, h) {
         <p class="role-date">${r.date}</p>
         <div class="role-body">
           <${h} class="role-title">${r.title}</${h}>
-          <p class="role-org">${r.org}</p>
+          <p class="role-org">${r.org}</p>${r.intro ? `\n          <p class="role-intro">${r.intro}</p>` : ''}
           <ul class="bullets">
 ${r.bullets.map((b) => `            <li>${b}</li>`).join('\n')}
           </ul>${r.tags ? `\n          ${tags(r.tags)}` : ''}${study}
@@ -206,7 +206,7 @@ function profileLd(ctx, page) {
     name: site.name,
     alternateName: ctx.lang === 'ar' ? 'Malik AlNajjar' : 'مالك النجار',
     description: strip(site.ogDescription),
-    jobTitle: strip(c.experience.roles[0].title),
+    jobTitle: strip(c.experience.roles.find((r) => r.study === 'micromobility').title),
     worksFor: [
       { '@type': 'Organization', name: 'MicroMobility', url: 'https://micromobility.sa' },
       { '@type': 'Organization', name: 'Sela', url: 'https://sela.sa' },

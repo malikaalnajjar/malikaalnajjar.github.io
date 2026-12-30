@@ -13,7 +13,7 @@ export const site = {
   linkedin: 'https://linkedin.com/in/malik-alnajjar',
   github: 'https://github.com/malikaalnajjar',
   cv: '/Malik-AlNajjar-CV.pdf',
-  updated: '2026-12-21', // sitemap lastmod and dateModified: change when the copy changes
+  updated: '2026-12-30', // sitemap lastmod and dateModified: change when the copy changes
   formAction: 'https://formspree.io/f/xpqgdlay',
   name: t('Malik AlNajjar', 'مالك النجار'),
   title: t('Malik AlNajjar - Software Engineer', 'مالك النجار - مهندس برمجيات'),
@@ -81,13 +81,14 @@ export const hero = {
   eyebrow: t('Software Engineer · Jeddah, Saudi Arabia', 'مهندس برمجيات · جدة، السعودية'),
   name: t('Malik AlNajjar', 'مالك النجار'),
   role: t('Full-Stack Development and Technical Project Management', 'تطوير الويب الشامل (Full-Stack) وإدارة المشاريع التقنية'),
+  // lead + desc = the CV's professional summary
   lead: t(
-    "I built, on my own, the booking platform behind MicroMobility's rides and events in Jeddah, and I run it in production: <strong>13,000+ bookings, 99% of them made online</strong>.",
-    'بنيتُ بمفردي منصة الحجز التي تدير رحلات مايكروموبيليتي وفعالياتها في جدة، وأشغّلها يومياً: <strong>تجاوزت الحجوزات 13,000 حجز، 99% منها عبر الإنترنت</strong>.'
+    'Enthusiastic Software Engineer with practical experience in technology development, digital transformation and business operations.',
+    'مهندس برمجيات شغوف، بخبرة عملية في تطوير التقنية والتحول الرقمي وعمليات الأعمال.'
   ),
   desc: t(
-    "I'm a Software Engineer at <strong>MicroMobility</strong> (since Jun 2026) and an IT Co-op Trainee at <strong>Sela</strong> (since Jul 2026), where I built the frontend of the Expo Hub event platform. B.Sc. Software Engineering, UBT, Aug 2026: GPA <strong>4.97/5.0</strong>, First Class Honours. AWS certified, and bilingual in Arabic and English.",
-    'أعمل مهندس برمجيات في <strong>مايكروموبيليتي</strong> (منذ يونيو 2026) ومتدرباً تعاونياً في تقنية المعلومات لدى <strong>صلة</strong> (منذ يوليو 2026)، حيث بنيتُ الواجهة الأمامية لمنصة الفعاليات Expo Hub. بكالوريوس هندسة البرمجيات من جامعة الأعمال والتكنولوجيا، أغسطس 2026: معدل <strong>4.97/5.0</strong> بمرتبة الشرف الأولى. معتمد من AWS، وأتقن العربية والإنجليزية.'
+    "Engaging in a startup's early phase to establish business operations while designing and building its main website and booking platform to enhance customer experience and operational excellence. As a Co-op Trainee in a PIF-owned company, I experienced working in a corporate environment, contributing to the tech agenda on a bigger scale and sharpening my corporate communication and project management skills. First Class Honours graduate in Software Engineering (GPA <strong>4.97/5.00</strong>) with <strong>AWS</strong> and <strong>PMI CAPM</strong> certifications. Seeking an opportunity to challenge myself and build sustainable impact.",
+    'أشارك في المرحلة المبكرة لشركة ناشئة في تأسيس عمليات الأعمال، مع تصميم وبناء موقعها الرئيسي ومنصة الحجز للارتقاء بتجربة العملاء والتميز التشغيلي. وبصفتي متدرباً تعاونياً في شركة مملوكة لصندوق الاستثمارات العامة، خضتُ تجربة العمل في بيئة مؤسسية، وأسهمتُ في الأجندة التقنية على نطاق أوسع، وصقلتُ مهاراتي في التواصل المؤسسي وإدارة المشاريع. خريج هندسة البرمجيات بمرتبة الشرف الأولى (معدل <strong>4.97/5.00</strong>)، وحاصل على شهادات <strong>AWS</strong> وشهادة <strong>PMI CAPM</strong>. أبحث عن فرصة أتحدى فيها نفسي وأصنع أثراً مستداماً.'
   ),
   caseCta: t('Read the case study', 'اقرأ دراسة الحالة'),
   photoAlt: t('Malik AlNajjar', 'مالك النجار'),
@@ -111,47 +112,48 @@ export const work = {
   sub: t('One platform in production, and the projects around it.', 'منصة واحدة قيد التشغيل الفعلي، ومشاريع أخرى إلى جانبها.'),
 };
 
+// the wording and the order follow the CV (Malik-AlNajjar-CV.pdf)
 export const experience = {
   title: t('Experience', 'الخبرة'),
   roles: [
+    {
+      date: t('Jul 2026 to Present', 'يوليو 2026 إلى الآن'),
+      title: t('IT Co-op Trainee', 'متدرب تعاوني في تقنية المعلومات'),
+      org: t('Sela · Jeddah, KSA · IT, Enterprise Solutions and Product Development', 'صلة · جدة، السعودية · تقنية المعلومات وحلول المؤسسات وتطوير المنتجات'),
+      intro: t('Engaged with the IT business unit to be onboarded in multiple departments across different functions, to understand their contribution to the wider organisation and how IT provides support to multiple business units.',
+        'انضممتُ إلى وحدة تقنية المعلومات وتنقّلتُ بين عدة إدارات بمهام مختلفة، لأفهم إسهامها في المنظمة ككل وكيف تدعم تقنية المعلومات وحدات الأعمال المتعددة.'),
+      bullets: [
+        t('Assigned to Enterprise Business Solutions to oversee and manage software solutions across different teams while providing technical support.',
+          'كُلّفتُ في إدارة حلول الأعمال المؤسسية بالإشراف على الحلول البرمجية وإدارتها لدى فرق مختلفة، مع تقديم الدعم التقني.'),
+        t('Co-led the adoption and implementation of the Asana solution to enhance the project management process and ensure consistency across the organisation, working closely with the service provider to align on the implementation plan.',
+          'شاركتُ في قيادة تبنّي نظام Asana وتطبيقه لتحسين إدارة المشاريع وضمان اتساقها على مستوى المنظمة، بالعمل عن قرب مع مزوّد الخدمة للتوافق على خطة التنفيذ.'),
+        t('Engaged with the Product Development team to enhance alignment and the early adoption phase, leveraging SLAs to ensure effective business delivery.',
+          'عملتُ مع فريق تطوير المنتجات على تعزيز التوافق ومرحلة التبنّي المبكر، بالاستفادة من اتفاقيات مستوى الخدمة (SLA) لضمان فاعلية التسليم.'),
+        t('Built the frontend of the Expo Hub platform, packaged with Docker to ensure successful deployment, to centralise and enhance the vendor management process.',
+          'بنيتُ الواجهة الأمامية لمنصة Expo Hub، وجهّزتُها بـ Docker لضمان نجاح نشرها، بهدف توحيد إدارة المورّدين في مكان واحد وتحسينها.'),
+      ],
+      tags: ['Astro', 'TypeScript', 'Docker', 'Asana'],
+    },
     {
       date: t('Jun 2026 to Present', 'يونيو 2026 إلى الآن'),
       title: t('Software Engineer', 'مهندس برمجيات'),
       org: t('MicroMobility · Jeddah, KSA', 'مايكروموبيليتي · جدة، السعودية'),
       study: 'micromobility',
+      intro: t('Onboarded to support the startup team in the early phase, contributing to different business areas from ideation to execution, focusing on the tech agenda to support the core business team.',
+        'انضممتُ لدعم فريق الشركة الناشئة في مرحلتها المبكرة، وأسهمتُ في مجالات عمل مختلفة من الفكرة إلى التنفيذ، مع التركيز على الأجندة التقنية لدعم فريق الأعمال الأساسي.'),
       bullets: [
-        t(`Built and operate the booking platform ${ext('https://experiences.micromobility.sa/', 'experiences.micromobility.sa')}, replacing paper queues: 99% of 13,000+ bookings are made online, and monthly bookings grew almost fivefold from July to November.`,
-          `بنيتُ منصة الحجز ${ext('https://experiences.micromobility.sa/', 'experiences.micromobility.sa')} وأشغّلها، فحلّت محل الطوابير الورقية: تجاوزت الحجوزات 13,000 حجز، 99% منها عبر الإنترنت، وتضاعفت الحجوزات الشهرية نحو خمس مرات بين يوليو ونوفمبر.`),
-        t('Sustained a strong rider experience as volume grew: 94% of 2,500+ ratings are 9 or 10 out of 10, and 46% of 2,800 riders have come back for another ride.',
-          'حافظتُ على رضا الدرّاجين مع تزايد الحجوزات: من بين أكثر من 2,500 تقييم، 94% منحت 9 أو 10 من 10، وعاد 46% من 2,800 درّاج لرحلة أخرى.'),
-        t('Protected customer data and release quality with row-level security on all 230+ PostgreSQL tables and 3,600+ automated Playwright tests that gate every deployment.',
-          'أمّنتُ بيانات العملاء بسياسات أمان على مستوى الصف (RLS) في جميع جداول PostgreSQL التي تتجاوز 230 جدولاً، وضمنتُ جودة الإصدارات بأكثر من 3,600 اختبار Playwright آلي يجب أن تنجح قبل كل نشر.'),
-        t('Linked every bike and locker to its customer with a QR code and number system across 150+ bikes, and launched booking in 10 languages with Apple and Google Wallet passes.',
-          'ربطتُ كل دراجة وخزانة بعميلها بنظام رموز QR وأرقام يشمل أكثر من 150 دراجة، وأطلقتُ الحجز بعشر لغات مع بطاقات Apple Wallet و Google Wallet.'),
-        t("Built the cycling community's membership, Saturday Ride booking and blood donation registration flows: 1,000+ membership applications and 3,200+ check-ins across 82 community rides and events.",
-          'بنيتُ مسارات عضوية مجتمع الدراجات وحجز رحلة السبت والتسجيل في التبرع بالدم: أكثر من 1,000 طلب عضوية وأكثر من 3,200 تسجيل حضور في 82 رحلة وفعالية مجتمعية.'),
-        t(`Develop the main website ${ext('https://micromobility.sa/', 'micromobility.sa')} (soft-launched) in Next.js and React, bringing the store, experiences, club and events into one site in 16 languages.`,
-          `أطوّر الموقع الرئيسي ${ext('https://micromobility.sa/', 'micromobility.sa')} (في مرحلة الإطلاق التجريبي) باستخدام Next.js و React، ليجمع المتجر والتجارب والنادي والفعاليات في موقع واحد بـ 16 لغة.`),
-        t('Lead on-site operations at the Jeddah Corniche Circuit (JCC) Open Sports Day twice a week, with 8 staff serving 500+ customers a day.',
-          'أقود العمليات الميدانية في اليوم الرياضي المفتوح بحلبة كورنيش جدة مرتين أسبوعياً، مع 8 موظفين يخدمون أكثر من 500 عميل في اليوم.'),
+        t('Developed full-stack e-commerce to introduce a new sales point for the business, expanding customer reach.',
+          'طوّرتُ متجراً إلكترونياً متكاملاً (Full-Stack) يضيف نقطة بيع جديدة للشركة ويوسّع وصولها إلى العملاء.'),
+        t(`Developed and operated the ${ext('https://experiences.micromobility.sa/', 'booking platform')} and CRM solution, to be integrated with the ${ext('https://micromobility.sa/', 'main business website')}, to enhance customer experience and business intelligence.`,
+          `طوّرتُ ${ext('https://experiences.micromobility.sa/', 'منصة الحجز')} ونظام إدارة علاقات العملاء (CRM) وشغّلتُهما، ليتكاملا مع ${ext('https://micromobility.sa/', 'الموقع الرئيسي للشركة')}، للارتقاء بتجربة العملاء وذكاء الأعمال.`),
+        t('Protected customer data, ensuring compliance with SDAIA regulations.',
+          'عملتُ على حماية بيانات العملاء بما يضمن الالتزام بلوائح الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا).'),
+        t('Developed a fleet management system to ensure effective operations and support data-driven decision-making.',
+          'طوّرتُ نظاماً لإدارة الأسطول يضمن فاعلية العمليات ويدعم اتخاذ القرار المبني على البيانات.'),
+        t('Worked closely with leadership to build the business plan, strategy and prioritisation criteria to assess different business opportunities, building business acumen.',
+          'عملتُ عن قرب مع القيادة على بناء خطة العمل والاستراتيجية ومعايير ترتيب الأولويات لتقييم فرص الأعمال المختلفة، ما نمّى حسّي التجاري.'),
       ],
       tags: ['Supabase', 'PostgreSQL', 'JavaScript', 'Next.js', 'React', 'Cloudflare', 'Playwright'],
-    },
-    {
-      date: t('Jul 2026 to Present', 'يوليو 2026 إلى الآن'),
-      title: t('IT Co-op Trainee', 'متدرب تعاوني في تقنية المعلومات'),
-      org: t('Sela · Jeddah, KSA · IT, Enterprise Solutions and Product Development', 'صلة · جدة، السعودية · تقنية المعلومات وحلول المؤسسات وتطوير المنتجات'),
-      bullets: [
-        t("Built the frontend of Expo Hub, Sela's white-label event platform (10 bilingual pages in Astro and TypeScript), packaged with Docker, Helm and Azure DevOps CI so it deploys to four environments.",
-          'بنيتُ الواجهة الأمامية لمنصة Expo Hub، منصة الفعاليات من صلة القابلة للتخصيص بهوية أي علامة تجارية (10 صفحات ثنائية اللغة باستخدام Astro و TypeScript)، وجهّزتُها بـ Docker و Helm و Azure DevOps CI لتُنشر على أربع بيئات.'),
-        t('Standardised how Enterprise Solutions teams run projects in Asana: built 3 reusable project templates, onboarded 3 teams and organised 100+ custom fields into one consistent library.',
-          'وحّدتُ طريقة إدارة فرق حلول المؤسسات لمشاريعها على Asana: بنيتُ 3 قوالب مشاريع قابلة لإعادة الاستخدام، وهيّأتُ 3 فرق للعمل عليها، ونظّمتُ أكثر من 100 حقل مخصص في مكتبة واحدة متسقة.'),
-        t('Converted Asana task data into a live Power BI dashboard of open, critical and delayed tasks, built with DAX measures during a two-week IT rotation.',
-          'حوّلتُ بيانات مهام Asana إلى لوحة Power BI حية للمهام المفتوحة والحرجة والمتأخرة، بنيتُها بمقاييس DAX خلال تدوير وظيفي لمدة أسبوعين في إدارة تقنية المعلومات.'),
-        t('Plan the backend architecture and delivery phases in Asana as one tracked launch roadmap.',
-          'أخطط لبنية الخلفية ومراحل التسليم على Asana ضمن خارطة طريق واحدة للإطلاق تُتابَع مراحلها.'),
-      ],
-      tags: ['Astro', 'TypeScript', 'Docker', 'Helm', 'Azure DevOps', 'Asana', 'Power BI'],
     },
   ],
 };
@@ -524,13 +526,17 @@ export const about = {
   ],
 };
 
+// the same groups and items as the CV
 export const skills = {
-  title: t('Skills', 'المهارات التقنية'),
+  title: t('Skills', 'المهارات'),
   cats: [
-    { title: t('Web and backend', 'الويب والخلفية'), items: ['JavaScript', 'TypeScript', 'PostgreSQL', 'Supabase', 'Next.js', 'React', 'Astro', 'Cloudflare'] },
-    { title: t('Data and ML', 'البيانات وتعلم الآلة'), items: ['Python', 'SQL', 'scikit-learn', 'LightGBM', 'Great Expectations', 'Power BI'] },
-    { title: t('DevOps and testing', 'DevOps والاختبار'), items: ['Playwright', 'GitHub Actions', 'Docker', 'Kubernetes (Helm)', 'Azure DevOps', 'AWS'] },
-    { title: t('IoT', 'إنترنت الأشياء'), items: ['ESP32', 'MQTT'] },
+    { title: t('Languages', 'لغات البرمجة'), items: ['JavaScript', 'TypeScript', 'Python', 'SQL', 'HTML', 'CSS'] },
+    { title: t('Web and frontend', 'الويب والواجهات'), items: ['Next.js', 'React', 'Astro', t('Progressive Web Apps (PWA)', 'تطبيقات الويب التقدمية'), t('Responsive design', 'التصميم المتجاوب'), t('Multilingual interfaces', 'الواجهات متعددة اللغات')] },
+    { title: t('Backend and data', 'الخلفية والبيانات'), items: ['PostgreSQL', 'Supabase', 'FastAPI', 'REST APIs', t('Row-level security', 'أمان على مستوى الصف'), 'Redis', 'Pandas', 'scikit-learn', 'Power BI (DAX)'] },
+    { title: t('Cloud and DevOps', 'السحابة و DevOps'), items: ['AWS', 'Cloudflare Pages', 'Cloudflare Workers', 'Docker', 'Kubernetes (Helm)', 'GitHub Actions', 'Azure DevOps', 'CI/CD', 'Git', 'Linux'] },
+    { title: t('Testing', 'الاختبار'), items: ['Playwright', 'pytest', t('End-to-end testing', 'اختبار شامل من البداية إلى النهاية'), t('Accessibility testing', 'اختبار سهولة الوصول')] },
+    { title: t('Project management', 'إدارة المشاريع'), items: ['Asana', t('Project planning', 'تخطيط المشاريع'), t('Requirements analysis', 'تحليل المتطلبات'), t('Stakeholder management', 'إدارة أصحاب المصلحة')] },
+    { title: t('Soft skills', 'المهارات الشخصية'), items: [t('Communication', 'التواصل'), t('Leadership', 'القيادة'), t('Teamwork', 'العمل الجماعي'), t('Problem solving', 'حل المشكلات'), t('Critical thinking', 'التفكير النقدي'), t('Adaptability', 'القدرة على التكيّف'), t('Time management', 'إدارة الوقت'), t('Decision-making', 'اتخاذ القرار'), t('Attention to detail', 'الاهتمام بالتفاصيل'), t('Continuous learning', 'التعلم المستمر')] },
   ],
 };
 
